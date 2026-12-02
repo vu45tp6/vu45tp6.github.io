@@ -73,7 +73,13 @@
 #ml-eigenvector-identity { margin-bottom:8px; }
 #ml-geometry { padding-top:30px; }
 #ml-coordinate-equation,#ml-slice-equation { margin-top:12px; }
-#ml-plot { width:100%; height:560px; margin-top:14px; }
+#ml-plot-panel { margin-top:14px; }
+.ml-plot-toolbar { display:flex; justify-content:flex-end; margin-bottom:4px; }
+#ml-plot-fullscreen { font:inherit; font-size:14px; min-height:40px; padding:6px 12px; color:var(--ml-ink); background:var(--ml-bg); border:2px solid var(--ml-control); border-radius:6px; cursor:pointer; }
+#ml-plot-fullscreen:focus-visible { outline:2px solid var(--ml-accent); outline-offset:3px; }
+#ml-plot { width:100%; height:clamp(680px,80vh,920px); }
+#ml-plot-panel:fullscreen { display:flex; flex-direction:column; width:100%; height:100%; margin:0; padding:16px; background:var(--ml-bg); color:var(--ml-ink); }
+#ml-plot-panel:fullscreen #ml-plot { flex:1; min-height:0; height:0; }
 .ml-message { margin:20px 0; color:var(--ml-muted); font-size:14px; }
 #ml-error { color:#a2352c; }
 .matrix-page[data-user-color-scheme="dark"] #ml-error { color:#f3a39c; }
@@ -101,6 +107,6 @@
  .ml-property { grid-template-columns:100px minmax(0,1fr); gap:12px; margin-bottom:17px; }
  .ml-property dt { font-size:13px; }
  .ml-property .katex { font-size:1.08em; }
- #ml-plot { height:430px; }
+ #ml-plot { height:560px; }
 }
 @media(prefers-reduced-motion:reduce) { .matrix-app input,.matrix-app select,.matrix-app textarea { transition:none; } }

@@ -44,6 +44,19 @@
     }
   });
   template();
+  $('ml-plot-fullscreen').hidden = !document.fullscreenEnabled;
+  $('ml-plot-fullscreen').addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === $('ml-plot-panel')) await document.exitFullscreen();
+      else await $('ml-plot-panel').requestFullscreen();
+    } catch (_) {
+      $('ml-geometry-message').textContent = '瀏覽器未允許全螢幕。'; $('ml-geometry-message').hidden = false;
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    $('ml-plot-fullscreen').textContent = document.fullscreenElement === $('ml-plot-panel') ? '退出全螢幕' : '全螢幕';
+    requestAnimationFrame(() => { if (window.Plotly && $('ml-plot')._fullLayout) Plotly.Plots.resize($('ml-plot')); });
+  });
   function math(id, source, display = true) {
     const host = $(id); host.dataset.tex = source;
     katex.render(source, host, { displayMode: display, throwOnError: true, trust: false, strict: 'error' });
@@ -163,6 +176,7 @@
     const props = state.properties, n = state.rows.length;
     $('ml-geometry-message').hidden = true;
     if (!props.spectrum) {
+      $('ml-plot-panel').hidden = true;
       $('ml-plot').hidden = true; $('ml-slice-settings').hidden = true;
       ['ml-quadratic-equation','ml-coordinate-equation','ml-slice-equation'].forEach(name => $(name).replaceChildren());
       $('ml-geometry-message').textContent = 'Quadratic form 需要方陣。'; $('ml-geometry-message').hidden = false; return;
@@ -170,10 +184,11 @@
     if (!domainChosen) $('ml-domain').value = state.parsed.isReal ? 'real' : 'complex';
     const total = configureSlice(), complex = $('ml-domain').value === 'complex', principal = $('ml-coordinate').value === 'eigen';
     if (total < 2) {
+      $('ml-plot-panel').hidden = true;
       $('ml-plot').hidden = true; $('ml-geometry-message').textContent = '繪圖至少需要兩個實數座標。'; $('ml-geometry-message').hidden = false; return;
     }
     const part = $('ml-component').value, c = lab.scalar($('ml-level').value), bound = Number($('ml-bound').value);
-    if (!Number.isFinite(bound) || bound < .5 || bound > 10) throw new Error('範圍須介於 0.5 與 10。');
+    if (!Number.isFinite(bound) || bound < .5 || bound > 1000) throw new Error('範圍須介於 0.5 與 1000。');
     const form = lab.form(state.rows, part, principal, complex);
     const offsets = Array.from({ length: total }, (_, j) => free.includes(j) ? 0 : lab.scalar(fixed[j] || '0'));
     const vector = principal ? (complex ? 'u' : 'y') : (complex ? 'z' : 'x');
@@ -196,7 +211,7 @@
     const restrictions = offsets.map((value, j) => free.includes(j) ? null : variable(j).latex + '=' + tex.scalarToken(fixed[j] || '0')).filter(Boolean);
     const level = dimension === 3 ? functionName + '(' + (principal ? 'Q' : '') + '\\mathbf ' + vector + ')=c' : 'h=' + functionName + '(' + (principal ? 'Q' : '') + '\\mathbf ' + vector + '),\\quad h=c';
     math('ml-slice-equation', restrictions.concat(level).join(',\\quad '));
-    $('ml-plot').hidden = false;
+    $('ml-plot-panel').hidden = false; $('ml-plot').hidden = false;
     const Plotly = await loadPlotly();
     if (id !== sequence) return;
     const slice = MatrixPlots.sliceData(form.G, free, offsets, c, bound);
