@@ -32,12 +32,14 @@
 .matrix-app form button:disabled { cursor:wait; opacity:.55; }
 #ml-form { display:grid; grid-template-columns:minmax(210px,280px) minmax(0,1fr); gap:26px 30px; align-items:start; }
 #ml-matrix { display:block; width:100%; min-height:108px; resize:vertical; font:17px/1.7 Consolas,monospace; }
-.ml-template { margin-top:10px; }
-.ml-template summary { cursor:pointer; width:fit-content; color:var(--ml-accent); font-size:14px; line-height:1.7; }
-.ml-template-controls { display:flex; align-items:center; gap:10px; margin-top:12px; }
+.ml-right-controls { min-width:0; }
+.ml-template { margin-top:24px; max-width:320px; }
+.matrix-app .ml-template h2 { font-size:14px; margin:0 0 12px; }
+.ml-template-controls { display:flex; align-items:center; gap:10px; }
 .matrix-app .ml-template-controls label { height:auto; margin:0; }
 #ml-template-size { width:66px; min-height:44px; padding:8px; font-size:15px; }
 .matrix-app form #ml-copy-template { min-height:44px; padding:8px 12px; border-color:var(--ml-control); background:var(--ml-bg); color:var(--ml-ink); font-size:14px; }
+.matrix-app form #ml-copy-template:disabled { cursor:default; }
 #ml-template-preview { max-height:180px; margin:12px 0 0; padding:10px 12px; overflow:auto; border:1px solid var(--ml-line); border-radius:6px; background:var(--ml-bg); color:var(--ml-ink); font:14px/1.7 Consolas,monospace; white-space:pre; }
 .ml-template-hint { margin:7px 0 0; font-size:13px; color:var(--ml-muted); }
 .ml-method-row { display:flex; align-items:start; gap:14px; }

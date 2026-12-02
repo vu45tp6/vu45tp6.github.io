@@ -12,17 +12,18 @@
     if (content !== undefined) node.textContent = content;
     return node;
   }
-  for (let size = 1; size <= 12; size++) {
-    const option = element('option', '', String(size)); option.value = String(size);
-    $('ml-template-size').append(option);
-  }
-  $('ml-template-size').value = '2';
   function template() {
-    const size = Number($('ml-template-size').value), row = Array(size).fill('0').join(' ');
-    $('ml-template-preview').textContent = '[' + Array(size).fill(row).join(';\n ') + ']';
+    const source = $('ml-template-size').value.trim(), size = Number(source);
+    const valid = /^\d+$/.test(source) && Number.isInteger(size) && size >= 1 && size <= 12;
+    $('ml-template-size').setAttribute('aria-invalid', String(!valid)); $('ml-copy-template').disabled = !valid;
+    $('ml-template-preview').hidden = !valid;
+    $('ml-template-hint').textContent = valid ? '將 0 改成數值。' : 'n 請輸入 1～12 的整數。';
     $('ml-copy-template').textContent = '複製格式'; $('ml-template-status').textContent = '';
+    if (!valid) { $('ml-template-preview').textContent = ''; return; }
+    const row = Array(size).fill('0').join(' ');
+    $('ml-template-preview').textContent = '[' + Array(size).fill(row).join(';\n ') + ']';
   }
-  $('ml-template-size').addEventListener('change', template);
+  $('ml-template-size').addEventListener('input', template);
   $('ml-copy-template').addEventListener('click', async () => {
     const text = $('ml-template-preview').textContent;
     let copied = false;
