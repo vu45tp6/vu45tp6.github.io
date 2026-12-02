@@ -5,7 +5,7 @@
   'use strict';
   const z = value => typeof value === 'number' ? { re: value, im: 0 } : value;
   const cache = new Map();
-  function rational(value, maxDenominator = 48) {
+  function rational(value, maxDenominator = 10000) {
     for (let q = 1; q <= maxDenominator; q++) {
       const p = Math.round(value * q);
       if (Math.abs(p) < 1e9 && Math.abs(value - p / q) <= 4e-12 * Math.max(1, Math.abs(value))) return q === 1 ? String(p) : p + '/' + q;
@@ -17,13 +17,16 @@
     let result = rational(value);
     if (!result && Math.abs(value) < 1e5) {
       const square = rational(value * value);
-      if (square) result = (value < 0 ? '-' : '') + 'sqrt(' + square + ')';
+      if (square) {
+        const [numerator, denominator = '1'] = square.split('/');
+        result = (value < 0 ? '-' : '') + 'sqrt(' + (BigInt(numerator) * BigInt(denominator)) + ')' + (denominator === '1' ? '' : '/' + denominator);
+      }
     }
     if (!result && Math.abs(value) < 64) {
       const roots = [2, 3, 5, 6, 7, 10, 11, 13];
       outer: for (const d of roots) for (let a = -16; a <= 16; a += .5) {
         const b = rational((value - a) / Math.sqrt(d), 8);
-        if (b && b !== '0') { result = '(' + a + ')+(' + b + ')*sqrt(' + d + ')'; break outer; }
+        if (b && b !== '0') { result = '(' + rational(a, 2) + ')+(' + b + ')*sqrt(' + d + ')'; break outer; }
       }
     }
     cache.set(value, result);
@@ -46,10 +49,13 @@
     try { return JSON.parse(value).flat(Infinity).every(v => v === 0); } catch (_) { return false; }
   }
   function latex(expression) {
-    return cas.run('printlatex(simplify(' + expression + '))').trim()
-      .replace(/\\sqrt\{-1\}/g, '\\mathrm{i}')
-      .replace(/\\frac\{(1|2|3|4|5|6|7|8|9|\\mathrm\{i\})\}\{\(?\\sqrt\{(\d+)\}\)?\}/g, (_, numerator, radicand) =>
-        '\\frac{' + (numerator === '1' ? '' : numerator) + '\\sqrt{' + radicand + '}}{' + radicand + '}');
+    let text = cas.run('printlatex(simplify(' + expression + '))').trim().replace(/\\sqrt\{-1\}/g, '\\mathrm{i}');
+    // Combine positive integer radicals and rationalize their denominators.
+    // These are exact display identities, independent of numerical rounding.
+    while (/\\sqrt\{\d+\}\\sqrt\{\d+\}/.test(text)) text = text.replace(/\\sqrt\{(\d+)\}\\sqrt\{(\d+)\}/g,
+      (_, a, b) => '\\sqrt{' + BigInt(a) * BigInt(b) + '}');
+    return text.replace(/\\frac\{(\\sqrt\{(\d+)\}|[1-9]\d*|\\mathrm\{i\})\}\{\(?\\sqrt\{(\d+)\}\)?\}/g,
+      (_, numerator, root, denominator) => '\\frac{' + (root ? '\\sqrt{' + BigInt(root) * BigInt(denominator) + '}' : (numerator === '1' ? '' : numerator) + '\\sqrt{' + denominator + '}') + '}{' + denominator + '}');
   }
   function guessMatrix(rows) {
     const converted = rows.map(row => row.map(scalar));

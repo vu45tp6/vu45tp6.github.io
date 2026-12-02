@@ -32,7 +32,7 @@
     if (proofJob) { proofJob.worker.terminate(); clearTimeout(proofJob.timer); proofJob.resolve({}); proofJob = null; }
     return new Promise(resolve => {
       if (!window.Worker) return resolve({});
-      const worker = new Worker('/js/matrix/exact-worker.js');
+      const worker = new Worker('/js/matrix/exact-worker.js?v=20261202-3');
       function done(proof) {
         if (proofJob && proofJob.worker === worker) { clearTimeout(proofJob.timer); proofJob = null; }
         worker.terminate(); resolve(proof || {});

@@ -104,7 +104,7 @@
     }
     const relation = proof.exact ? '=' : '\\approx';
     const symbolicRelation = result.method === 'rank' && !proof.exact ? '\\approx' : '=';
-    return '\\begin{aligned}A&=' + input + '\\\\[1.1em]&' + symbolicRelation + ' ' + symbolic +
+    return '\\begin{aligned}A&=' + input + '\\\\[2.2em]&' + symbolicRelation + ' ' + symbolic +
       '\\\\[1.5em]&' + relation + ' ' + product + (second ? '\\\\[1.2em]&' + relation + ' ' + second : '') + '\\end{aligned}';
   }
   function eigenvalues(spectrum, proof = {}) {

@@ -43,6 +43,41 @@
     const scale = Math.max(...A.flatMap(row => row.map(abs))) || 1;
     return { B: scaleRows(A, 1 / scale), scale };
   };
+  // Pick a reproducible basis by projecting coordinate vectors onto each
+  // eigenspace. Repeated eigenvalues otherwise yield arbitrary decimal bases.
+  function canonicalColumns(V, values) {
+    const result = V.map(row => row.slice()), used = new Set(), size = V.length;
+    const tolerance = 100 * Math.max(size, values.length) * EPS;
+    const scale = Math.max(...values.map(abs)) || 1;
+    const dot = (a, b) => a.reduce((sum, value, i) => add(sum, mul(conj(value), b[i])), 0);
+    function orthogonalize(vector, basis) {
+      for (const previous of basis) {
+        const coefficient = dot(previous, vector);
+        vector = vector.map((value, i) => sub(value, mul(previous[i], coefficient)));
+      }
+      const length = Math.hypot(...vector.map(abs));
+      return length > tolerance ? vector.map(value => div(value, length)) : null;
+    }
+    for (let column = 0; column < values.length; column++) {
+      if (used.has(column)) continue;
+      const group = values.map((value, i) => i).filter(i => !used.has(i) && abs(sub(values[i], values[column])) <= tolerance * scale);
+      group.forEach(i => used.add(i));
+      const basis = [];
+      for (const j of group) {
+        const vector = orthogonalize(V.map(row => row[j]), basis);
+        if (vector) basis.push(vector);
+      }
+      if (basis.length !== group.length) continue;
+      const selected = [];
+      for (let axis = 0; axis < size && selected.length < group.length; axis++) {
+        const projection = Array.from({ length: size }, (_, i) => basis.reduce((sum, vector) => add(sum, mul(vector[i], conj(vector[axis]))), 0));
+        const vector = orthogonalize(projection, selected);
+        if (vector) selected.push(vector);
+      }
+      if (selected.length === group.length) group.forEach((j, k) => result.forEach((row, i) => row[j] = selected[k][i]));
+    }
+    return result;
+  }
   function rationalToken(text) {
     const parts = String(text).split('/');
     function decimal(value) {
@@ -76,7 +111,8 @@
     return { value: cell(re, im), expression: '(' + rationalToken(reToken) + ')+(' + rationalToken(imToken) + ')*i' };
   }
   function parseInput(source) {
-    let text = String(source).trim(), tokens;
+    let text = String(source).replace(/[\uFF01-\uFF5E]/g, character => String.fromCharCode(character.charCodeAt(0) - 0xFEE0))
+      .replace(/\u3000/g, ' ').replace(/\u2212/g, '-').trim(), tokens;
     if (text.startsWith('[[')) {
       try { tokens = JSON.parse(text); } catch (_) { throw new Error('矩陣格式不正確。'); }
       if (!Array.isArray(tokens) || tokens.some(row => !Array.isArray(row) || row.some(v => !['number', 'string'].includes(typeof v)))) throw new Error('矩陣元素須為實數或複數。');
@@ -121,7 +157,7 @@
   }
   function thinSvd(A) {
     const [u, s, v] = T.svd(tensor(A)), k = Math.min(A.length, A[0].length);
-    const U = array(u).map(row => row.slice(0, k)), V = array(v).map(row => row.slice(0, k));
+    let U = array(u).map(row => row.slice(0, k)), V = array(v).map(row => row.slice(0, k));
     const S = array(s).slice(0, k).map(row => row.slice(0, k)), values = S.map((row, i) => z(row[i]).re);
     // Couple the column phases explicitly. Sparse complex inputs can otherwise
     // leave opposite phases in this backend's left and right singular vectors.
@@ -133,6 +169,8 @@
         U.forEach(row => row[j] = mul(row[j], phase));
       }
     }
+    const canonicalV = canonicalColumns(V, values);
+    U = mmul(U, mmul(adjoint(V), canonicalV)); V = canonicalV;
     const tolerance = Math.max(A.length, A[0].length) * EPS * (values[0] || 0);
     return { U, S, V, values, rank: values.filter(v => v > tolerance).length, tolerance };
   }
@@ -146,7 +184,8 @@
       const phase = div(conj(pivot), abs(pivot));
       for (let i = 0; i < V.length; i++) V[i][j] = mul(div(V[i][j], length), phase);
     }
-    return { V, D, values: D.map((row, i) => z(row[i])) };
+    const values = D.map((row, i) => z(row[i]));
+    return { V: normal(A) ? canonicalColumns(V, values) : V, D, values };
   }
   function spectrum(rows) {
     if (rows.length !== rows[0].length) return null;
@@ -164,7 +203,16 @@
     return { eigenvalues, eigenvectors };
   }
   function decompose(rows, method) {
-    if (isReal(rows) && !['eigen', 'spectral'].includes(method)) return real.decompose(rows.map(row => row.map(v => z(v).re)), method);
+    if (isReal(rows) && !['eigen', 'spectral'].includes(method)) {
+      const result = real.decompose(rows.map(row => row.map(v => z(v).re)), method);
+      if (method === 'svd' && result.status === 'ok') {
+        const f = result.factors, V = canonicalColumns(f.V, f['Σ'].map((row, i) => row[i]));
+        f.U = mmul(f.U, mmul(adjoint(f.V), V)); f.V = V;
+        result.relativeError = error(rows, mmul(mmul(f.U, f['Σ']), adjoint(f.V)));
+        if (!Number.isFinite(result.relativeError) || result.relativeError > 1e-8) result.status = 'warning';
+      }
+      return result;
+    }
     const { B, scale } = normalized(rows), m = B.length, n = B[0].length, square = m === n;
     const result = { method, status: 'ok', factors: {}, shape: [m, n], complex: !isReal(rows) };
     const skip = note => Object.assign(result, { status: 'skipped', note });
