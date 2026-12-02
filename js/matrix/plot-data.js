@@ -1,0 +1,76 @@
+(function (root) {
+  const colorscale = [[0, '#b6c8d2'], [1, '#315f7c']];
+  function quad(A, x) {
+    let sum = 0;
+    for (let i = 0; i < A.length; i++) for (let j = 0; j < A.length; j++) sum += x[i] * A[i][j] * x[j];
+    return sum;
+  }
+  function linspace(bound, count) { return Array.from({ length: count }, (_, i) => -bound + 2 * bound * i / (count - 1)); }
+  function contour(axis, values, c) {
+    const x = [], y = [], z = [];
+    function triangle(points) {
+      const crossings = [];
+      function add(p) {
+        if (!crossings.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-12)) crossings.push(p);
+      }
+      for (let i = 0; i < 3; i++) {
+        const a = points[i], b = points[(i + 1) % 3];
+        if (a[2] === c) add(a);
+        if ((a[2] < c && b[2] > c) || (a[2] > c && b[2] < c)) {
+          const t = (c - a[2]) / (b[2] - a[2]);
+          add([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), c]);
+        }
+      }
+      if (crossings.length === 2) {
+        x.push(crossings[0][0], crossings[1][0], null);
+        y.push(crossings[0][1], crossings[1][1], null); z.push(c, c, null);
+      }
+    }
+    for (let i = 0; i < axis.length - 1; i++) for (let j = 0; j < axis.length - 1; j++) {
+      const a = [axis[j], axis[i], values[i][j]], b = [axis[j + 1], axis[i], values[i][j + 1]],
+        d = [axis[j], axis[i + 1], values[i + 1][j]], e = [axis[j + 1], axis[i + 1], values[i + 1][j + 1]];
+      triangle([a, b, e]); triangle([a, e, d]);
+    }
+    return { type: 'scatter3d', mode: 'lines', x, y, z, line: { color: '#182e3d', width: 5 }, hoverinfo: 'skip' };
+  }
+  function plotData(A, c, bound, analysis, transform) {
+    const size = A.length;
+    if (size === 2) {
+      const axis = linspace(bound, 51), z = axis.map(y => axis.map(x => quad(A, [x, y])));
+      return [
+        { type: 'surface', x: axis, y: axis, z, colorscale, showscale: false, opacity: .9,
+          hovertemplate: '(%{x:.3g}, %{y:.3g})<br>f: %{z:.4g}<extra></extra>' },
+        { type: 'surface', x: [-bound, bound], y: [-bound, bound], z: [[c, c], [c, c]],
+          colorscale: [[0, '#b7b7b7'], [1, '#b7b7b7']], opacity: .28, showscale: false, hoverinfo: 'skip' },
+        contour(axis, z, c)
+      ];
+    }
+    // Semidefinite zero levels are lower-dimensional sets; render them explicitly.
+    if (c === 0 && !(analysis.inertia[0] && analysis.inertia[1])) {
+      const nullColumns = analysis.eigenvalues.map((v, i) => Math.abs(v) <= analysis.tolerance ? i : -1).filter(i => i >= 0);
+      const toX = y => transform ? transform.map(row => row.reduce((sum, v, j) => sum + v * y[j], 0)) : y;
+      if (!nullColumns.length) return [{ type: 'scatter3d', mode: 'markers', x: [0], y: [0], z: [0], marker: { size: 5, color: '#276b77' } }];
+      if (nullColumns.length === 1) {
+        const points = [-bound, bound].map(t => toX([0, 0, 0].map((_, i) => i === nullColumns[0] ? t : 0)));
+        return [{ type: 'scatter3d', mode: 'lines', x: points.map(p => p[0]), y: points.map(p => p[1]), z: points.map(p => p[2]), line: { width: 6, color: '#276b77' } }];
+      }
+      if (nullColumns.length === 2) {
+        const axis = linspace(bound, 15);
+        const points = axis.map(t => axis.map(s => {
+          const y = [0, 0, 0]; y[nullColumns[0]] = s; y[nullColumns[1]] = t; return toX(y);
+        }));
+        return [{ type: 'surface', x: points.map(row => row.map(p => p[0])), y: points.map(row => row.map(p => p[1])), z: points.map(row => row.map(p => p[2])), colorscale, opacity: .7, showscale: false }];
+      }
+      return [];
+    }
+    const axis = linspace(bound, 41), x = [], y = [], z = [], value = [];
+    for (const a of axis) for (const b of axis) for (const d of axis) {
+      x.push(a); y.push(b); z.push(d); value.push(quad(A, [a, b, d]));
+    }
+    if (c < Math.min(...value) || c > Math.max(...value)) return [];
+    return [{ type: 'isosurface', x, y, z, value, isomin: c, isomax: c, surface: { count: 1 },
+      caps: { x: { show: false }, y: { show: false }, z: { show: false } },
+      colorscale, showscale: false, opacity: .8, hovertemplate: '(%{x:.3g}, %{y:.3g}, %{z:.3g})<extra></extra>' }];
+  }
+  root.MatrixPlots = { data: plotData };
+})(globalThis);

@@ -1,0 +1,82 @@
+.matrix-page {
+  --ml-bg: #fff;
+  --ml-ink: #292929;
+  --ml-muted: #666;
+  --ml-line: #dedede;
+  --ml-accent: #315f7c;
+}
+.matrix-page[data-user-color-scheme="dark"] {
+  --ml-bg: #202225;
+  --ml-ink: #e5e5e5;
+  --ml-muted: #b1b1b1;
+  --ml-line: #444;
+  --ml-accent: #b2cde0;
+}
+.matrix-page body { background: var(--ml-bg); color: var(--ml-ink); }
+.matrix-page .header-inner { height: 64px !important; }
+.matrix-page #banner, .matrix-page #scroll-top-button, .matrix-page footer { display: none; }
+.matrix-page #navbar {
+  background: var(--ml-bg);
+  border-bottom: 1px solid var(--ml-line);
+  box-shadow: none;
+}
+.matrix-page #navbar a, .matrix-page #navbar button { color: var(--ml-ink); }
+.matrix-page #board {
+  margin-top: 0 !important;
+  padding: 28px 0 48px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.matrix-app { max-width: 960px; margin: auto; color: var(--ml-ink); font-size: 15px; line-height: 1.6; }
+.matrix-app * { box-sizing: border-box; }
+.matrix-app [hidden] { display: none !important; }
+.matrix-app h1, .matrix-app h2 { color: var(--ml-ink); font-weight: 500; }
+.matrix-app h1 { font-size: 21px; margin: 0; }
+.matrix-app h2 { font-size: 15px; margin: 0 0 14px; }
+.ml-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+.matrix-app button, .matrix-app input, .matrix-app select, .matrix-app textarea { font: inherit; color: var(--ml-ink); background: var(--ml-bg); }
+.matrix-app button { cursor: pointer; padding: 8px 16px; border: 1px solid var(--ml-line); border-radius: 3px; }
+.matrix-app button:disabled { cursor: wait; opacity: .55; }
+#ml-view { padding: 4px 0; border: 0; border-bottom: 1px solid var(--ml-accent); border-radius: 0; color: var(--ml-accent); font-size: 14px; }
+#ml-form { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--ml-line); }
+.matrix-app label { display: block; margin: 0 0 7px; font-size: 13px; font-weight: 400; }
+.matrix-app .ml-symbol { font: italic 18px KaTeX_Main, "Times New Roman", serif; }
+.matrix-app input, .matrix-app select, .matrix-app textarea { border: 1px solid var(--ml-line); border-radius: 3px; padding: 8px 10px; }
+.ml-input { width: 235px; }
+#ml-matrix { display: block; resize: vertical; width: 100%; min-height: 80px; font: 16px/1.7 Consolas, monospace; }
+#ml-method { max-width: 245px; height: 41px; }
+#ml-run { height: 41px; background: var(--ml-ink); color: var(--ml-bg); border-color: var(--ml-ink); padding-inline: 24px; }
+.ml-plot-controls { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.ml-plot-controls input { width: 75px; height: 41px; }
+.ml-plot-controls select { height: 41px; width: 130px; }
+.ml-math { overflow-x: auto; overflow-y: hidden; padding-block: 6px; max-width: 100%; }
+.matrix-app .katex-display { margin: 6px 0; text-align: left; }
+.matrix-app .katex-display > .katex { text-align: left; }
+.matrix-app .katex { font-size: 1.12em; }
+#ml-equation { padding: 26px 0 20px; }
+.ml-rank-row { display: flex; align-items: center; gap: 22px; margin: 12px 0 28px; }
+.ml-rank-row h2 { margin: 0; }
+.ml-spectrum { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 34px; border-top: 1px solid var(--ml-line); padding-top: 24px; }
+.ml-spectrum section { min-width: 0; }
+#ml-eigenvector-identity { padding-top: 0; margin-top: -6px; }
+#ml-geometry { padding-top: 22px; }
+#ml-plot { width: 100%; height: 520px; }
+.ml-message { margin: 18px 0; color: var(--ml-muted); font-size: 14px; }
+#ml-error { color: #a2352c; }
+.matrix-page[data-user-color-scheme="dark"] #ml-error { color: #f3a39c; }
+.ml-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 767px) {
+  .matrix-page #board { padding: 22px 0 32px; }
+  .ml-header { align-items: baseline; gap: 10px; }
+  .matrix-app h1 { font-size: 19px; }
+  #ml-view { font-size: 13px; }
+  #ml-form { gap: 14px; }
+  .ml-input { width: 100%; }
+  #ml-matrix { min-height: 76px; }
+  #ml-method { max-width: 225px; }
+  .ml-spectrum { grid-template-columns: 1fr; gap: 24px; }
+  #ml-plot { height: 430px; }
+  .matrix-app select, .matrix-app input { font-size: 16px; }
+  .matrix-app button { min-height: 42px; }
+}
