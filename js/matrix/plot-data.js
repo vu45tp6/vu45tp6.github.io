@@ -72,5 +72,52 @@
       caps: { x: { show: false }, y: { show: false }, z: { show: false } },
       colorscale, showscale: false, opacity: .8, hovertemplate: '(%{x:.3g}, %{y:.3g}, %{z:.3g})<extra></extra>' }];
   }
-  root.MatrixPlots = { data: plotData };
+  function sliceData(G, free, offsets, c, bound) {
+    const dimension = free.length;
+    const fixed = offsets.slice(); free.forEach(i => fixed[i] = 0);
+    function value(coordinates) {
+      const point = fixed.slice(); free.forEach((axis, i) => point[axis] = coordinates[i]);
+      return quad(G, point);
+    }
+    if (dimension === 2) {
+      const axis = linspace(bound, 61), z = axis.map(y => axis.map(x => value([x, y])));
+      return { data: [
+        { type: 'surface', x: axis, y: axis, z, colorscale, opacity: .9, showscale: false, hovertemplate: '(%{x:.3g}, %{y:.3g})<br>q: %{z:.4g}<extra></extra>' },
+        { type: 'surface', x: [-bound, bound], y: [-bound, bound], z: [[c, c], [c, c]], colorscale: [[0, '#b7b7b7'], [1, '#b7b7b7']], opacity: .25, showscale: false, hoverinfo: 'skip' },
+        contour(axis, z, c)
+      ] };
+    }
+    const B = free.map(i => free.map(j => G[i][j]));
+    const linear = free.map(i => 2 * G[i].reduce((sum, v, j) => sum + v * fixed[j], 0));
+    const constant = quad(G, fixed), analysis = MatrixLab.analyze(B);
+    const tolerance = 100 * Number.EPSILON * Math.max(1, Math.abs(c), Math.abs(constant), ...B.flat().map(Math.abs), ...linear.map(Math.abs));
+    // Complete the square to draw degenerate semidefinite level sets without sampling artifacts.
+    if (!(analysis.inertia[0] && analysis.inertia[1])) {
+      const center = [0, 0, 0];
+      let compatible = true;
+      for (let j = 0; j < 3; j++) {
+        const projection = linear.reduce((sum, v, i) => sum + analysis.Q[i][j] * v, 0);
+        if (Math.abs(analysis.eigenvalues[j]) <= analysis.tolerance) {
+          if (Math.abs(projection) > tolerance) compatible = false;
+        } else for (let i = 0; i < 3; i++) center[i] -= projection * analysis.Q[i][j] / (2 * analysis.eigenvalues[j]);
+      }
+      const level = c - constant - .5 * linear.reduce((sum, v, i) => sum + v * center[i], 0);
+      if (compatible && Math.abs(level) <= tolerance) {
+        if (analysis.inertia[2] === 3) return { data: [], allspace: true };
+        const data = plotData(B, 0, bound, analysis, analysis.Q);
+        const shift = (array, amount) => array.map(v => Array.isArray(v) ? shift(v, amount) : v === null ? null : v + amount);
+        data.forEach(trace => { trace.x = shift(trace.x, center[0]); trace.y = shift(trace.y, center[1]); trace.z = shift(trace.z, center[2]); });
+        return { data };
+      }
+    }
+    const axis = linspace(bound, 41), x = [], y = [], z = [], values = [];
+    for (const a of axis) for (const b of axis) for (const d of axis) {
+      x.push(a); y.push(b); z.push(d); values.push(value([a, b, d]));
+    }
+    if (c < Math.min(...values) || c > Math.max(...values)) return { data: [] };
+    return { data: [{ type: 'isosurface', x, y, z, value: values, isomin: c, isomax: c, surface: { count: 1 },
+      caps: { x: { show: false }, y: { show: false }, z: { show: false } }, colorscale, showscale: false, opacity: .85,
+      hovertemplate: '(%{x:.3g}, %{y:.3g}, %{z:.3g})<extra></extra>' }] };
+  }
+  root.MatrixPlots = { data: plotData, sliceData };
 })(globalThis);
