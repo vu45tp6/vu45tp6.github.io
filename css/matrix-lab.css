@@ -32,15 +32,17 @@
 .matrix-app form button:disabled { cursor:wait; opacity:.55; }
 #ml-form { display:grid; grid-template-columns:minmax(210px,280px) minmax(0,1fr); gap:26px 30px; align-items:start; }
 #ml-matrix { display:block; width:100%; min-height:108px; resize:vertical; font:17px/1.7 Consolas,monospace; }
+.matrix-app[data-view="decomposition"] .ml-input { align-self:stretch; display:flex; flex-direction:column; }
+.matrix-app[data-view="decomposition"] #ml-matrix { flex:1 0 auto; }
 .ml-right-controls { min-width:0; }
-.ml-template { margin-top:24px; max-width:320px; }
+.ml-template { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start; gap:14px; margin-top:18px; }
 .matrix-app .ml-template h2 { font-size:14px; margin:0 0 12px; }
 .ml-template-controls { display:flex; align-items:center; gap:10px; }
 .matrix-app .ml-template-controls label { height:auto; margin:0; }
 #ml-template-size { width:66px; min-height:44px; padding:8px; font-size:15px; }
 .matrix-app form #ml-copy-template { min-height:44px; padding:8px 12px; border-color:var(--ml-control); background:var(--ml-bg); color:var(--ml-ink); font-size:14px; }
 .matrix-app form #ml-copy-template:disabled { cursor:default; }
-#ml-template-preview { max-height:180px; margin:12px 0 0; padding:10px 12px; overflow:auto; border:1px solid var(--ml-line); border-radius:6px; background:var(--ml-bg); color:var(--ml-ink); font:14px/1.7 Consolas,monospace; white-space:pre; }
+#ml-template-preview { max-height:136px; margin:0; padding:10px 12px; overflow:auto; border:1px solid var(--ml-line); border-radius:6px; background:var(--ml-bg); color:var(--ml-ink); font:14px/1.7 Consolas,monospace; white-space:pre; }
 .ml-template-hint { margin:7px 0 0; font-size:13px; color:var(--ml-muted); }
 .ml-method-row { display:flex; align-items:start; gap:14px; }
 #ml-method { width:100%; min-width:0; min-height:56px; font-size:15px; padding-right:28px; }
@@ -59,7 +61,7 @@
 .matrix-app .katex-display { margin:5px 0; text-align:left; }
 .matrix-app .katex-display>.katex { text-align:left; }
 .matrix-app .katex { font-size:1.17em; }
-#ml-equation { padding:34px 0 46px; }
+#ml-equation { padding:20px 0 46px; }
 .ml-properties { margin-top:4px; }
 .ml-properties dl { margin:0; }
 .ml-property { display:grid; grid-template-columns:132px minmax(0,1fr); gap:20px; align-items:start; margin-bottom:16px; }
@@ -95,7 +97,7 @@
  #ml-method { font-size:16px; }
  .matrix-app input,.matrix-app select { font-size:16px; }
  .matrix-app form button { padding-inline:20px; }
- #ml-equation { padding:28px 0 38px; }
+ #ml-equation { padding:20px 0 38px; }
  .ml-property { grid-template-columns:100px minmax(0,1fr); gap:12px; margin-bottom:17px; }
  .ml-property dt { font-size:13px; }
  .ml-property .katex { font-size:1.08em; }

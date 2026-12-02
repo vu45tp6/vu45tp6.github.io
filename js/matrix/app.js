@@ -50,6 +50,7 @@
   }
   function setView() {
     const quadratic = view === 'quadratic';
+    app.dataset.view = view;
     $('ml-title').textContent = quadratic ? 'Quadratic form' : 'Matrix decomposition';
     document.querySelectorAll('[data-view]').forEach(link => {
       if (link.dataset.view === view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
