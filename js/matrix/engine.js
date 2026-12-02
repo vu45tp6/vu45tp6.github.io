@@ -111,8 +111,8 @@
     return { value: cell(re, im), expression: '(' + rationalToken(reToken) + ')+(' + rationalToken(imToken) + ')*i' };
   }
   function parseInput(source) {
-    let text = String(source).replace(/[\uFF01-\uFF5E]/g, character => String.fromCharCode(character.charCodeAt(0) - 0xFEE0))
-      .replace(/\u3000/g, ' ').replace(/\u2212/g, '-').trim(), tokens;
+    let text = String(source).trim(), tokens;
+    if (/[\uFF01-\uFF5E\u3000\u2212]/.test(text)) throw new Error('請使用半形數字與符號，例如 [2 1; 1 2]。');
     if (text.startsWith('[[')) {
       try { tokens = JSON.parse(text); } catch (_) { throw new Error('矩陣格式不正確。'); }
       if (!Array.isArray(tokens) || tokens.some(row => !Array.isArray(row) || row.some(v => !['number', 'string'].includes(typeof v)))) throw new Error('矩陣元素須為實數或複數。');

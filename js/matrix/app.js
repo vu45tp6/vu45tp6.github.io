@@ -12,6 +12,37 @@
     if (content !== undefined) node.textContent = content;
     return node;
   }
+  for (let size = 1; size <= 12; size++) {
+    const option = element('option', '', String(size)); option.value = String(size);
+    $('ml-template-size').append(option);
+  }
+  $('ml-template-size').value = '2';
+  function template() {
+    const size = Number($('ml-template-size').value), row = Array(size).fill('0').join(' ');
+    $('ml-template-preview').textContent = '[' + Array(size).fill(row).join(';\n ') + ']';
+    $('ml-copy-template').textContent = '複製格式'; $('ml-template-status').textContent = '';
+  }
+  $('ml-template-size').addEventListener('change', template);
+  $('ml-copy-template').addEventListener('click', async () => {
+    const text = $('ml-template-preview').textContent;
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (_) { /* Fall back when the Clipboard API is unavailable. */ }
+    if (!copied) {
+      const field = element('textarea'); field.value = text; field.setAttribute('aria-hidden', 'true');
+      field.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.append(field); field.select();
+      try { copied = document.execCommand('copy'); } catch (_) { /* Leave the format selectable for manual copying. */ }
+      field.remove(); $('ml-copy-template').focus();
+    }
+    if (copied) {
+      $('ml-copy-template').textContent = '已複製';
+      $('ml-template-status').textContent = '已複製 ' + $('ml-template-size').value + ' × ' + $('ml-template-size').value + ' 格式。';
+    } else {
+      const selection = window.getSelection(), range = document.createRange(); range.selectNodeContents($('ml-template-preview'));
+      selection.removeAllRanges(); selection.addRange(range);
+      $('ml-copy-template').textContent = '請手動複製'; $('ml-template-status').textContent = '格式已選取，請手動複製。';
+    }
+  });
+  template();
   function math(id, source, display = true) {
     const host = $(id); host.dataset.tex = source;
     katex.render(source, host, { displayMode: display, throwOnError: true, trust: false, strict: 'error' });
