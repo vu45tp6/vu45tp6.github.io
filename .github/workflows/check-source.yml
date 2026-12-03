@@ -1,0 +1,29 @@
+name: Check published source
+on:
+  push:
+    branches: [source]
+  pull_request:
+    branches: [source]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.18.0
+          cache: npm
+      - run: npm ci
+      - run: npm run test:matrix
+      - run: npm run build
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verified-site
+          path: public/
+          retention-days: 7

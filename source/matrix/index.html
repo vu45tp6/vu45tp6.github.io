@@ -1,0 +1,117 @@
+---
+title: 工具
+description: Matrix decomposition, eigenvalue, eigenvector, and quadratic form.
+layout: page
+banner_img_height: 1
+comments: false
+---
+<script>document.documentElement.classList.add('matrix-page');</script>
+<link rel="stylesheet" href="/js/matrix/vendor/katex-0.19.1/katex.min.css">
+<link rel="stylesheet" href="/css/matrix-lab.css?v=20261202-7">
+<div class="ml-shell">
+  <aside class="ml-sidebar">
+    <div class="ml-tools"><i class="iconfont icon-chart" aria-hidden="true"></i><span>工具</span></div>
+    <nav aria-label="工具">
+      <a href="#matrix-decomposition" data-view="decomposition" aria-current="page">Matrix decomposition</a>
+      <a href="#quadratic-form" data-view="quadratic">Quadratic form</a>
+    </nav>
+  </aside>
+  <div id="matrix-lab" class="matrix-app">
+    <h1 id="ml-title">Matrix decomposition</h1>
+    <form id="ml-form">
+      <div class="ml-input ml-field">
+        <label for="ml-matrix"><span class="ml-symbol">A</span></label>
+        <textarea id="ml-matrix" rows="2" spellcheck="false" aria-label="A">[2 1;
+1 2]</textarea>
+      </div>
+      <div class="ml-right-controls">
+      <div id="ml-method-controls" class="ml-field">
+        <label for="ml-method">Decomposition</label>
+        <div class="ml-method-row">
+          <select id="ml-method">
+            <option value="svd">Singular value decomposition (SVD)</option>
+            <option value="lu">LU decomposition</option>
+            <option value="ldu">LDU decomposition</option>
+            <option value="qr">QR decomposition</option>
+            <option value="eigen">Eigenvalue decomposition</option>
+            <option value="spectral">Spectral decomposition</option>
+            <option value="cholesky">Cholesky decomposition</option>
+            <option value="polar">Polar decomposition</option>
+            <option value="rank">Rank decomposition</option>
+          </select>
+          <button id="ml-run" type="submit">計算</button>
+        </div>
+      </div>
+      <div id="ml-plot-controls" class="ml-plot-controls" hidden>
+        <div class="ml-field"><label for="ml-level"><span class="ml-symbol">c</span></label><input id="ml-level" value="1" inputmode="decimal" required disabled></div>
+        <div class="ml-field"><label for="ml-bound">範圍 ±</label><input id="ml-bound" type="number" min="0.5" max="1000" step="any" value="3" required disabled></div>
+        <div class="ml-field"><label for="ml-coordinate">Coordinates</label><select id="ml-coordinate"><option value="original">Original</option><option value="eigen">Principal</option></select></div>
+        <div class="ml-field"><label for="ml-domain">Vector domain</label><select id="ml-domain"><option value="real">ℝ</option><option value="complex">ℂ</option></select></div>
+        <div id="ml-component-field" class="ml-field" hidden><label for="ml-component">Component</label><select id="ml-component"><option value="real">Re q</option><option value="imag">Im q</option></select></div>
+        <button id="ml-plot-run" type="submit">計算</button>
+      </div>
+      <section id="ml-template" class="ml-template" aria-labelledby="ml-template-title">
+        <div class="ml-template-tools">
+        <h2 id="ml-template-title">n × n 格式</h2>
+        <div class="ml-template-controls">
+          <label for="ml-template-size">n</label>
+          <input id="ml-template-size" inputmode="numeric" maxlength="2" value="2" aria-label="範本尺寸 n" aria-describedby="ml-template-hint">
+          <button id="ml-copy-template" type="button">複製格式</button>
+        </div>
+        <p id="ml-template-hint" class="ml-template-hint">將 0 改成數值。</p>
+        </div>
+        <pre id="ml-template-preview" aria-label="矩陣格式"></pre>
+        <span id="ml-template-status" class="ml-sr-only" role="status" aria-live="polite"></span>
+      </section>
+      </div>
+      <details id="ml-slice-settings" class="ml-slice-settings" hidden>
+        <summary>切片設定</summary>
+        <div class="ml-slice-layout">
+          <div class="ml-field"><label for="ml-slice-dimension">Plot dimension</label><select id="ml-slice-dimension"><option value="2">2</option><option value="3">3</option></select></div>
+          <div id="ml-slice-axes" class="ml-slice-axes"></div>
+        </div>
+        <div id="ml-fixed-variables" class="ml-fixed-variables"></div>
+      </details>
+    </form>
+    <p id="ml-error" class="ml-message" role="alert" hidden></p>
+    <span id="ml-status" class="ml-sr-only" role="status" aria-live="polite"></span>
+    <div id="ml-output" hidden>
+      <section id="ml-decomposition" aria-label="Matrix decomposition">
+        <div id="ml-equation" class="ml-math"></div><p id="ml-unavailable" class="ml-message" hidden></p>
+      </section>
+      <section class="ml-properties" aria-label="Properties">
+        <h2>Properties</h2>
+        <dl>
+          <div class="ml-property"><dt>Dimension</dt><dd id="ml-dimension" class="ml-math"></dd></div>
+          <div class="ml-property"><dt id="ml-rank-title">Rank</dt><dd id="ml-rank" class="ml-math"></dd></div>
+          <div class="ml-property"><dt id="ml-nullity-title">Nullity</dt><dd id="ml-nullity" class="ml-math"></dd></div>
+          <div class="ml-property"><dt>Matrix type</dt><dd id="ml-matrix-type"></dd></div>
+          <div class="ml-property" data-square><dt>Determinant</dt><dd id="ml-determinant" class="ml-math"></dd></div>
+          <div class="ml-property" data-square><dt>Trace</dt><dd id="ml-trace" class="ml-math"></dd></div>
+          <div class="ml-property" data-square><dt>Eigenvalue</dt><dd id="ml-eigenvalues" class="ml-math"></dd></div>
+          <div class="ml-property" data-square><dt>Eigenvector</dt><dd><div id="ml-eigenvector-identity" class="ml-math"></div><div id="ml-eigenvectors" class="ml-math"></div></dd></div>
+        </dl>
+      </section>
+    </div>
+    <section id="ml-geometry" aria-label="Quadratic form" hidden>
+      <div id="ml-quadratic-equation" class="ml-math"></div>
+      <div id="ml-coordinate-equation" class="ml-math"></div>
+      <div id="ml-slice-equation" class="ml-math"></div>
+      <p id="ml-geometry-message" class="ml-message" hidden></p>
+      <div id="ml-plot-panel" hidden>
+        <div class="ml-plot-toolbar"><button id="ml-plot-fullscreen" type="button" aria-controls="ml-plot-panel" hidden>全螢幕</button></div>
+        <div id="ml-plot" aria-label="Quadratic form plot"></div>
+      </div>
+    </section>
+    <noscript>請啟用 JavaScript。</noscript>
+  </div>
+</div>
+<script src="/js/matrix/vendor/ml-matrix-6.15.1.js" defer></script>
+<script src="/js/matrix/vendor/jasmal-0.7.4.js" defer></script>
+<script src="/js/matrix/vendor/katex-0.19.1/katex.min.js" defer></script>
+<script src="/js/matrix/core.js?v=20261202-3" defer></script>
+<script src="/js/matrix/engine.js?v=20261203-1" defer></script>
+<script src="/js/matrix/typesetting.js?v=20261202-3" defer></script>
+<script src="/js/matrix/plot-data.js?v=20261203-1" defer></script>
+<script src="/js/matrix/compute.js?v=20261203-1" defer></script>
+<script src="/js/matrix/app.js?v=20261203-1" defer></script>

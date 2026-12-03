@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.JPG binary
+*.png binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
