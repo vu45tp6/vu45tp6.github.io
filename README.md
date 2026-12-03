@@ -32,3 +32,11 @@ The source workflow runs the same checks and saves the verified static output as
 ## Images
 
 Original images remain in `source/img/`. The image hook compresses only generated output, retains existing URLs and caches transforms locally. No original photo is overwritten.
+
+## YouTube commands and waveform previews
+
+`/youtube/` generates quoted PowerShell/Bash commands for the official [yt-dlp project](https://github.com/yt-dlp/yt-dlp). It supports MP3/M4A/MP4, quality and time selection, subtitles, thumbnails, playlists and multiple links. Visitors execute the commands on their own computers. The page includes upstream installation and source-clone commands.
+
+The waveform is a fixed style preview. Its 512 min/max bins come from the public-domain [hello recording by Dvortygirl](https://commons.wikimedia.org/wiki/File:En-us-hello.ogg), decoded as 44.1 kHz mono and quantized to signed 16-bit amplitudes. Only the peak data is bundled. Style, color, background, dimensions and stroke controls change this example; they do not change download commands. There is no audio upload, playback, waveform export or backend.
+
+`npm run test:youtube` checks real PowerShell/Bash argument round trips, clipboard copying, command options, installation links, fixed waveform styles and mobile layout. Tests need PowerShell (`powershell.exe` on Windows, `pwsh` elsewhere), Bash and Chrome/Playwright Chromium. Tests do not fetch YouTube media. The site uses Hexo's standard source directories and Fluid's npm distribution.

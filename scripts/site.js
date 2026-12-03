@@ -87,6 +87,7 @@ hexo.extend.console.register('release','Build and publish reviewed source',async
   const cli=require.resolve('hexo-cli/bin/hexo');
   for(const command of ['check-policy','clean','generate'])execFileSync(process.execPath,[cli,command],{cwd:root,stdio:'inherit'});
   execFileSync(process.execPath,[path.join(root,'tools/matrix/check-browser.cjs')],{cwd:root,stdio:'inherit'});
+  execFileSync(process.execPath,[path.join(root,'tools/check-youtube.cjs')],{cwd:root,stdio:'inherit'});
   const source=git(root,'rev-parse','HEAD');
   git(root,'push','origin','HEAD:refs/heads/'+config.source_branch);
   const repository=new URL(config.repository).pathname.replace(/\.git$/,'');
