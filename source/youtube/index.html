@@ -6,7 +6,7 @@ comments: false
 ---
 <script>document.documentElement.classList.add('matrix-page');</script>
 <link rel="stylesheet" href="/css/matrix-lab.css?v=20261203-3">
-<link rel="stylesheet" href="/css/youtube.css?v=20261203-1">
+<link rel="stylesheet" href="/css/youtube.css?v=20261203-2">
 <div class="ml-shell">
   <aside class="ml-sidebar">
     <div class="ml-tools"><i class="iconfont icon-chart" aria-hidden="true"></i><span>工具</span></div>
@@ -42,37 +42,62 @@ comments: false
           <label class="yt-check"><input id="yt-precise" type="checkbox" checked>精確剪輯</label></div>
         </div>
       </details>
-      <details class="yt-options"><summary>執行環境</summary><div class="yt-settings">
-        <div><label for="yt-shell">Shell</label><select id="yt-shell"><option value="powershell">Windows PowerShell</option><option value="bash">macOS / Linux (Bash)</option></select></div>
+      <details class="yt-options"><summary>執行環境</summary><div class="yt-settings yt-environment">
         <div><label for="yt-tool-path">工具資料夾</label><input id="yt-tool-path" value="D:\yt-dlp" placeholder="留空使用 PATH"></div>
         <div><label for="yt-output-path">儲存資料夾</label><input id="yt-output-path" value="downloads"></div>
       </div></details>
     </form>
     <p id="yt-error" class="yt-error" role="alert" hidden></p>
-    <section id="yt-command-panel" aria-label="下載指令" hidden><div class="yt-command-heading"><span id="yt-command-summary"></span><button id="yt-copy-command" type="button">複製指令</button></div><pre id="yt-command" tabindex="0"></pre><p class="yt-muted">在電腦的終端機執行此指令。</p><p id="yt-subtitle-note" class="yt-muted" hidden>字幕保留原影片時間軸。</p><span id="yt-copy-status" class="yt-sr-only" role="status"></span></section>
+    <section id="yt-command-panel" aria-label="下載指令" hidden>
+      <p id="yt-command-summary" class="yt-muted"></p>
+      <div class="yt-code">
+        <div class="yt-code-header"><span id="yt-download-filename">download.ps1</span><div><span data-code-language>PowerShell</span><button id="yt-copy-command" type="button">複製指令</button></div></div>
+        <pre tabindex="0" aria-label="下載指令"><code id="yt-command"><span class="line"></span></code></pre>
+      </div>
+      <p class="yt-muted">在電腦的終端機執行此指令。</p><p id="yt-subtitle-note" class="yt-muted" hidden>字幕保留原影片時間軸。</p>
+    </section>
+    <span id="yt-copy-status" class="yt-sr-only" role="status"></span>
     <details class="yt-project"><summary>專案與安裝</summary>
       <p><a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">yt-dlp 官方專案</a> · <a href="https://github.com/yt-dlp/yt-dlp/wiki/Installation" target="_blank" rel="noopener noreferrer">官方安裝說明</a></p>
-      <p class="yt-muted">需要 yt-dlp、<a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">FFmpeg</a> 與 <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js 22+</a>。macOS／Linux 的通用執行檔另需 Python 3.11+。</p>
-      <div class="yt-command-heading"><h3>下載執行檔</h3><button type="button" id="yt-copy-install">複製</button></div><pre id="yt-install-command" tabindex="0"></pre>
-      <div class="yt-command-heading"><h3>取得原始碼</h3><button type="button" id="yt-copy-source">複製</button></div><pre id="yt-source-command" tabindex="0">git clone https://github.com/yt-dlp/yt-dlp.git</pre>
+      <fieldset class="yt-platforms"><legend class="yt-sr-only">平台</legend>
+        <label><input type="radio" name="yt-platform" value="windows" checked><span>Windows</span></label>
+        <label><input type="radio" name="yt-platform" value="macos"><span>macOS</span></label>
+        <label><input type="radio" name="yt-platform" value="linux"><span>Linux</span></label>
+      </fieldset>
+      <fieldset class="yt-methods"><legend class="yt-sr-only">安裝方式</legend>
+        <label><input type="radio" name="yt-mode" value="binary" checked><span>執行檔</span></label>
+        <label><input type="radio" name="yt-mode" value="pip"><span>Python / pip</span></label>
+        <label><input type="radio" name="yt-mode" value="source"><span>git clone</span></label>
+      </fieldset>
+      <p id="yt-install-note" class="yt-muted"></p>
+      <div class="yt-code">
+        <div class="yt-code-header"><span id="yt-install-filename">install.ps1</span><div><span data-code-language>PowerShell</span><button type="button" id="yt-copy-install">複製</button></div></div>
+        <pre tabindex="0" aria-label="安裝指令"><code id="yt-install-command"><span class="line"></span></code></pre>
+      </div>
+      <p class="yt-muted">音訊轉檔與影片合併需要 <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">FFmpeg／ffprobe</a>；此頁指令使用 <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js 22+</a> 處理 YouTube。請另行安裝，並加入 PATH。</p>
     </details>
     <section class="yt-wave-section" aria-labelledby="yt-wave-heading">
       <h2 id="yt-wave-heading">Waveform</h2>
       <p class="yt-muted">固定錄音範例，僅供樣式預覽。</p>
-      <div id="yt-wave-preview"></div>
+      <div class="yt-wave-figure">
+        <div class="yt-wave-caption"><span>HELLO</span><span id="yt-wave-dimensions"></span></div>
+        <div id="yt-wave-preview"></div>
+        <div class="yt-wave-times"><span>0.00 s</span><span>0.49 s</span></div>
+      </div>
       <details class="yt-wave-options" open><summary>預覽樣式</summary>
         <div class="yt-settings">
-          <div><label for="yt-wave-style">樣式</label><select id="yt-wave-style"><option value="fill">填滿</option><option value="line">線條</option><option value="bars">直條</option></select></div>
-          <div><label for="yt-wave-color">波形顏色</label><input id="yt-wave-color" type="color" value="#315f7c"></div>
+          <div><label for="yt-wave-style">樣式</label><select id="yt-wave-style"><option value="bars">直條</option><option value="fill">填滿</option><option value="line">線條</option></select></div>
+          <div><label for="yt-wave-color">波形顏色</label><input id="yt-wave-color" type="color" value="#355f7c"></div>
           <div><label for="yt-wave-bg">背景顏色</label><input id="yt-wave-bg" type="color" value="#ffffff"></div>
           <div><label for="yt-wave-width">寬度</label><input id="yt-wave-width" type="number" min="320" max="4096" value="1600" required></div>
           <div><label for="yt-wave-height">高度</label><input id="yt-wave-height" type="number" min="100" max="2048" value="400" required></div>
-          <div><label for="yt-wave-stroke">線條寬度</label><input id="yt-wave-stroke" type="number" min="0.5" max="8" step="0.5" value="1.5" required></div>
+          <div><label for="yt-wave-stroke">線條寬度</label><input id="yt-wave-stroke" type="number" min="0.5" max="8" step="any" value="3" required></div>
           <label class="yt-check"><input id="yt-wave-transparent" type="checkbox" checked>透明背景</label>
         </div>
       </details>
+      <p id="yt-wave-error" class="yt-error" role="alert" hidden></p>
       <p class="yt-muted yt-credit">範例來源：<a href="https://commons.wikimedia.org/wiki/File:En-us-hello.ogg" target="_blank" rel="noopener noreferrer">hello · Dvortygirl</a>（Public domain）</p>
     </section>
   </div>
 </div>
-<script src="/js/youtube.js?v=20261203-1" defer></script>
+<script src="/js/youtube.js?v=20261203-2" defer></script>
