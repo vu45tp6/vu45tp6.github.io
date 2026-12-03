@@ -1,5 +1,5 @@
 importScripts('vendor/ml-matrix-6.15.1.js', 'vendor/jasmal-0.7.4.js', 'core.js?v=20261202-3',
-  'engine.js?v=20261203-1', 'plot-data.js?v=20261203-1', 'compute.js?v=20261203-1');
+  'engine.js?v=20261203-2', 'plot-data.js?v=20261203-2', 'compute.js?v=20261203-2');
 const session = MatrixComputation.createSession();
 function transfers(value, buffers = new Set()) {
   if (ArrayBuffer.isView(value)) buffers.add(value.buffer);

@@ -1,0 +1,70 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const E=require('../../source/js/matrix/engine.js');
+// One portable browser check for the published pages and the matrix tool.
+const output=path.resolve(__dirname,'../../.artifacts/browser');fs.mkdirSync(output,{recursive:true});
+const directory=path.resolve(__dirname,'../../public');
+const server=http.createServer((request,response)=>{
+ try{
+  let file=path.resolve(directory,'.'+decodeURIComponent(new URL(request.url,'http://localhost').pathname));
+  if(!file.startsWith(directory+path.sep)&&file!==directory){response.writeHead(403).end();return;}
+  if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+  const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.JPG':'image/jpeg','.xml':'application/xml'}[path.extname(file)];
+  if(type)response.setHeader('Content-Type',type);fs.createReadStream(file).pipe(response);
+ }catch{response.writeHead(404).end();}
+});
+(async()=>{
+ if(!process.argv[2])await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base=process.argv[2]||'http://127.0.0.1:'+server.address().port;
+ const executablePath=process.env.BROWSER_EXECUTABLE||(fs.existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined);
+ const browser=await chromium.launch({executablePath,headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+  const context=await browser.newContext({viewport:{width:1440,height:1100},permissions:['clipboard-read','clipboard-write']});
+  const page=await context.newPage();page.setDefaultTimeout(45000);const errors=[],failures=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('response',response=>{if(response.url().startsWith(base)&&response.status()>=400)failures.push(response.url());});
+  await context.addInitScript(()=>{const NativeWorker=window.Worker;window.__workers=[];window.Worker=class extends NativeWorker{constructor(url,...args){super(url,...args);this.__url=String(url);this.__plots=0;window.__workers.push(this);}postMessage(...args){if(args[0].action==='plot')this.__plots++;return super.postMessage(...args);}};});
+  await page.goto(base+'/about/',{waitUntil:'networkidle'});assert(await page.locator('#banner').isVisible());
+  assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/img/fluid.png');
+  await page.locator('#navbar a[href="/matrix/"]').click();
+  const ready=async()=>{await page.waitForFunction(()=>document.getElementById('matrix-lab')?.getAttribute('aria-busy')==='false');assert(await page.locator('#ml-error').isHidden(),await page.locator('#ml-error').textContent());};await ready();
+  assert.equal(await page.locator('#matrix-lab').getAttribute('data-execution'),'worker');
+  assert.equal(await page.locator('#ml-decomposition').getAttribute('data-exact'),'true');
+  assert.equal(await page.locator('#ml-template select,#ml-template summary').count(),0);
+  assert.equal(await page.locator('#ml-template-hint').count(),0);
+  const clipboard=await page.evaluate(()=>navigator.clipboard.readText());
+  try{
+   for(const n of [1,3,12]){await page.locator('#ml-template-size').fill(String(n));await page.locator('#ml-copy-template').click();await page.waitForFunction(()=>document.getElementById('ml-copy-template').textContent==='已複製');const value=E.parse(await page.evaluate(()=>navigator.clipboard.readText()));assert.equal(value.length,n);assert(value.every(row=>row.length===n));}
+  }finally{await page.evaluate(value=>navigator.clipboard.writeText(value),clipboard);}
+  await page.locator('#ml-template-size').fill('3');
+  await page.locator('#ml-matrix').fill('[2 1 1;1 2 1;1 1 2]');await page.locator('#ml-method').selectOption('spectral');await page.locator('#ml-run').click();await ready();
+  assert.equal(await page.locator('#ml-decomposition').getAttribute('data-exact'),'true');assert(!(await page.locator('#ml-equation').getAttribute('data-tex')).includes('\\approx'));
+  const alignment=await page.evaluate(()=>{const a=document.getElementById('ml-matrix').getBoundingClientRect(),b=document.querySelector('.ml-right-controls').getBoundingClientRect();return Math.abs(a.bottom-b.bottom);});assert(alignment<2);
+  await page.screenshot({path:path.join(output,'decomposition-desktop.png'),fullPage:true});
+  await page.evaluate(()=>{const input=document.getElementById('ml-matrix'),form=document.getElementById('ml-form');input.value='[2 0;0 2]';form.requestSubmit();input.value='[4 0;0 4]';form.requestSubmit();});await ready();assert((await page.locator('#ml-eigenvalues').getAttribute('data-tex')).includes('=4'));
+  await page.locator('#ml-matrix').fill('[2 1;1 2；]');await page.locator('#ml-run').click();await page.waitForFunction(()=>document.getElementById('matrix-lab').getAttribute('aria-busy')==='false');assert((await page.locator('#ml-error').innerText()).includes('半形'));
+  await page.locator('#ml-matrix').fill('[2 i;-i 2]');await page.locator('#ml-run').click();await ready();
+  await page.locator('[data-view="quadratic"]').click();await ready();
+  await page.locator('#ml-domain').selectOption('real');await ready();const original=await page.evaluate(()=>document.getElementById('ml-plot').data[0].z[0]);
+  await page.locator('#ml-coordinate').selectOption('eigen');await ready();assert.deepEqual(await page.evaluate(()=>document.getElementById('ml-plot').data[0].z[0]),original);
+  await page.locator('#ml-domain').selectOption('complex');await ready();assert(await page.locator('#ml-slice-settings').isVisible());
+  await page.locator('#ml-domain').selectOption('real');await ready();await page.locator('#ml-coordinate').selectOption('original');await ready();
+  await page.locator('#ml-matrix').fill('[1 0 0;0 1 0;0 0 1]');await page.locator('#ml-level').fill('1');await page.locator('#ml-bound').fill('1000');await page.locator('#ml-plot-run').click();await ready();
+  const sphere=await page.evaluate(()=>{const p=document.getElementById('ml-plot'),t=p.data[0];return{type:t.type,radius:Math.max(...t.z.flat().filter(v=>v!==null).map(Math.abs)),range:p._fullLayout.scene.xaxis.range};});
+  assert.equal(sphere.type,'surface');assert(Math.abs(sphere.radius-1)<1e-8);assert.deepEqual(sphere.range,[-1000,1000]);
+  await page.locator('#ml-plot-fullscreen').click();await page.waitForFunction(()=>document.fullscreenElement?.id==='ml-plot-panel');
+  await page.evaluate(()=>document.documentElement.setAttribute('data-user-color-scheme','dark'));await ready();assert.equal(await page.evaluate(()=>document.fullscreenElement?.id),'ml-plot-panel');
+  await page.locator('#ml-plot-fullscreen').click();await page.waitForFunction(()=>!document.fullscreenElement);
+  await page.locator('#ml-matrix').fill('[2 1;1 2]');await page.locator('#ml-bound').fill('25.5');await page.locator('#ml-plot-run').click();await ready();
+  const scene=await page.evaluate(()=>{const p=document.getElementById('ml-plot');return {range:p._fullLayout.scene.xaxis.range,q:p.data[0].z[0][0]};});assert.deepEqual(scene.range,[-25.5,25.5]);assert.equal(scene.q,6*25.5**2);
+  assert((await page.locator('#ml-plot').boundingBox()).height>=680);
+  const sent=await page.evaluate(()=>window.__workers.find(w=>w.__url.includes('compute-worker')).__plots);await page.locator('#ml-plot-run').click();await ready();assert.equal(await page.evaluate(()=>window.__workers.find(w=>w.__url.includes('compute-worker')).__plots),sent);
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(400);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert((await page.locator('#ml-plot').boundingBox()).height>=560);
+  await page.screenshot({path:path.join(output,'quadratic-mobile.png'),fullPage:true});
+  await page.locator('#navbar-toggler-btn').click();await page.locator('#mobile-grid-menu a[href="/about/"]').waitFor({state:'visible'});
+  const fallback=await browser.newContext();await fallback.addInitScript(()=>{window.Worker=undefined;});const fallbackPage=await fallback.newPage();await fallbackPage.goto(base+'/matrix/#quadratic-form');await fallbackPage.waitForFunction(()=>document.getElementById('ml-status').textContent==='已計算');assert.equal(await fallbackPage.locator('#matrix-lab').getAttribute('data-execution'),'main');
+  assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
+  console.log(JSON.stringify({base,about:'PASS',icons:'PASS',exact3x3:'PASS',clipboard:'PASS',latestInput:'PASS',halfWidthOnly:'PASS',complexSlices:'PASS',smallSphereLargeView:'PASS',fullscreen:'PASS',cache:'PASS',mobile:'PASS',workerFallback:'PASS',errors,failures}));
+ }finally{await browser.close();server.close();}
+})().catch(error=>{console.error(error);server.close();process.exitCode=1;});

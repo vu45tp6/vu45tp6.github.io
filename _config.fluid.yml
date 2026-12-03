@@ -464,7 +464,7 @@ footer:
 index:
   # 首頁 Banner 頭圖，可以是相對路徑或絕對路徑，以下相同
   # Path of Banner image, can be a relative path or an absolute path, the same on other pages
-  banner_img: /img/site/Shing02 × OMA × Spin Master A-1 LUV (SIC) HEXALOGY：2026 Asia Tour in Taipei-shing02.jpg
+  banner_img: /img/photography/shing02-oma-spin-master-a1-luv-sic-hexalogy-2026-taipei/shing02.jpg
 
   # 頭圖高度，屏幕百分比
   # Height ratio of banner image
@@ -900,7 +900,7 @@ discuss:
 # Archive Page
 #---------------------------
 archive:
-  banner_img: /img/site/Shing02 × OMA × Spin Master A-1 LUV (SIC) HEXALOGY：2026 Asia Tour in Taipei-shing02.jpg
+  banner_img: /img/photography/shing02-oma-spin-master-a1-luv-sic-hexalogy-2026-taipei/shing02.jpg
   banner_img_height: 100
   banner_mask_alpha: 0.3
 
@@ -911,7 +911,7 @@ archive:
 #---------------------------
 category:
   enable: true
-  banner_img: /img/site/Shing02 × OMA × Spin Master A-1 LUV (SIC) HEXALOGY：2026 Asia Tour in Taipei-shing02.jpg
+  banner_img: /img/photography/shing02-oma-spin-master-a1-luv-sic-hexalogy-2026-taipei/shing02.jpg
   banner_img_height: 100
   banner_mask_alpha: 0.3
 
@@ -940,7 +940,7 @@ category:
 #---------------------------
 tag:
   enable: true
-  banner_img: /img/site/Shing02 × OMA × Spin Master A-1 LUV (SIC) HEXALOGY：2026 Asia Tour in Taipei-shing02.jpg
+  banner_img: /img/photography/shing02-oma-spin-master-a1-luv-sic-hexalogy-2026-taipei/shing02.jpg
   banner_img_height: 100
   banner_mask_alpha: 0.3
   tagcloud:
@@ -957,7 +957,7 @@ tag:
 #---------------------------
 about:
   enable: true
-  banner_img: /img/site/Shing02 × OMA × Spin Master A-1 LUV (SIC) HEXALOGY：2026 Asia Tour in Taipei-shing02.jpg
+  banner_img: /img/photography/shing02-oma-spin-master-a1-luv-sic-hexalogy-2026-taipei/shing02.jpg
   banner_img_height: 100
   banner_mask_alpha: 0.3
   avatar: /img/about/infopic.png
