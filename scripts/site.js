@@ -7,6 +7,9 @@ const crypto = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const sharp = require('sharp');
 const root = path.resolve(hexo.base_dir);
+// Hexo's date adjustment also reads the process zone. Keep Linux CI and local
+// preview on the configured site zone without changing the machine settings.
+if(hexo.config.timezone)process.env.TZ=hexo.config.timezone;
 const walk = (directory, prefix = '') => fs.existsSync(directory) ? fs.readdirSync(directory, {withFileTypes:true}).flatMap(entry => entry.isDirectory() ? walk(path.join(directory, entry.name), prefix + entry.name + '/') : [prefix + entry.name]) : [];
 const policy = () => hexo.config.publication;
 const git = (directory, ...args) => execFileSync('git', ['-C', directory, ...args], {encoding:'utf8'}).trim();
@@ -86,6 +89,19 @@ hexo.extend.console.register('release','Build and publish reviewed source',async
   execFileSync(process.execPath,[path.join(root,'tools/matrix/check-browser.cjs')],{cwd:root,stdio:'inherit'});
   const source=git(root,'rev-parse','HEAD');
   git(root,'push','origin','HEAD:refs/heads/'+config.source_branch);
+  const repository=new URL(config.repository).pathname.replace(/\.git$/,'');
+  let verified=false;
+  hexo.log.info('Waiting for the source CI checks for %s',source);
+  for(let attempt=0;attempt<60;attempt++){
+    const response=await fetch('https://api.github.com/repos'+repository+'/actions/runs?head_sha='+source+'&per_page=20',{headers:{Accept:'application/vnd.github+json','User-Agent':'hexo-source-release'}});
+    if(!response.ok)throw new Error('Unable to check source CI: HTTP '+response.status);
+    const result=await response.json(),run=result.workflow_runs.find(run=>run.path==='.github/workflows/check-source.yml'&&run.event==='push');
+    if(run?.status==='completed'){
+      assert.equal(run.conclusion,'success','Source CI must pass before publication: '+run.html_url);verified=true;break;
+    }
+    await new Promise(resolve=>setTimeout(resolve,10000));
+  }
+  assert(verified,'Source CI has not completed; the live site was not updated.');
   const release=path.resolve(root,'.deploy_git');assert.equal(release,path.join(root,'.deploy_git'));assert(release.startsWith(root+path.sep));
   if(!fs.existsSync(path.join(release,'.git')))git(root,'clone','--single-branch','--branch',config.publish_branch,config.repository,release);
   if(!git(release,'remote').split('\n').includes('origin'))git(release,'remote','add','origin',config.repository);
