@@ -3,7 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "test:youtube": "node tools/check-youtube.cjs",
     "test:browser": "node tools/matrix/check-browser.cjs",
     "test:matrix": "node tools/matrix/check-core.cjs",
     "build": "hexo clean && hexo generate",
