@@ -75,9 +75,11 @@
   function sliceData(G, free, offsets, c, bound) {
     const dimension = free.length;
     const fixed = offsets.slice(); free.forEach(i => fixed[i] = 0);
+    const B = free.map(i => free.map(j => G[i][j]));
+    const linear = free.map(i => 2 * G[i].reduce((sum, v, j) => sum + v * fixed[j], 0));
+    const constant = quad(G, fixed);
     function value(coordinates) {
-      const point = fixed.slice(); free.forEach((axis, i) => point[axis] = coordinates[i]);
-      return quad(G, point);
+      return quad(B, coordinates) + linear.reduce((sum, coefficient, i) => sum + coefficient * coordinates[i], constant);
     }
     if (dimension === 2) {
       const axis = linspace(bound, 61), z = axis.map(y => axis.map(x => value([x, y])));
@@ -87,9 +89,7 @@
         contour(axis, z, c)
       ] };
     }
-    const B = free.map(i => free.map(j => G[i][j]));
-    const linear = free.map(i => 2 * G[i].reduce((sum, v, j) => sum + v * fixed[j], 0));
-    const constant = quad(G, fixed), analysis = MatrixLab.analyze(B);
+    const analysis = MatrixLab.analyze(B);
     const tolerance = 100 * Number.EPSILON * Math.max(1, Math.abs(c), Math.abs(constant), ...B.flat().map(Math.abs), ...linear.map(Math.abs));
     // Complete the square to draw degenerate semidefinite level sets without sampling artifacts.
     if (!(analysis.inertia[0] && analysis.inertia[1])) {
@@ -110,11 +110,15 @@
         return { data };
       }
     }
-    const axis = linspace(bound, 41), x = [], y = [], z = [], values = [];
+    const axis = linspace(bound, 41), count = axis.length ** 3;
+    const x = new Float64Array(count), y = new Float64Array(count), z = new Float64Array(count), values = new Float64Array(count);
+    let index = 0, minimum = Infinity, maximum = -Infinity;
     for (const a of axis) for (const b of axis) for (const d of axis) {
-      x.push(a); y.push(b); z.push(d); values.push(value([a, b, d]));
+      const sample = value([a, b, d]);
+      x[index] = a; y[index] = b; z[index] = d; values[index++] = sample;
+      minimum = Math.min(minimum, sample); maximum = Math.max(maximum, sample);
     }
-    if (c < Math.min(...values) || c > Math.max(...values)) return { data: [] };
+    if (c < minimum || c > maximum) return { data: [] };
     return { data: [{ type: 'isosurface', x, y, z, value: values, isomin: c, isomax: c, surface: { count: 1 },
       caps: { x: { show: false }, y: { show: false }, z: { show: false } }, colorscale, showscale: false, opacity: .85,
       hovertemplate: '(%{x:.3g}, %{y:.3g}, %{z:.3g})<extra></extra>' }] };

@@ -86,7 +86,9 @@
       else if (source[0] === '+') source = source.slice(1);
       const [mantissa, exponent = '0'] = source.split('e'), pieces = mantissa.split('.');
       const digits = (pieces[0] || '0') + (pieces[1] || ''), power = Number(exponent) - (pieces[1] || '').length;
-      const numerator = BigInt(digits || '0') * (power > 0 ? 10n ** BigInt(power) : 1n);
+      const unscaled = BigInt(digits || '0');
+      if (unscaled === 0n) return '0';
+      const numerator = unscaled * (power > 0 ? 10n ** BigInt(power) : 1n);
       const denominator = power < 0 ? 10n ** BigInt(-power) : 1n;
       return sign + numerator.toString() + (denominator !== 1n ? '/' + denominator : '');
     }
@@ -111,7 +113,9 @@
     return { value: cell(re, im), expression: '(' + rationalToken(reToken) + ')+(' + rationalToken(imToken) + ')*i' };
   }
   function parseInput(source) {
-    let text = String(source).trim(), tokens;
+    let text = String(source), tokens;
+    if (text.length > 20000) throw new Error('矩陣輸入最多為 20,000 個字元。');
+    text = text.trim();
     if (/[\uFF01-\uFF5E\u3000\u2212]/.test(text)) throw new Error('請使用半形數字與符號，例如 [2 1; 1 2]。');
     if (text.startsWith('[[')) {
       try { tokens = JSON.parse(text); } catch (_) { throw new Error('矩陣格式不正確。'); }
@@ -295,11 +299,12 @@
     const n = rows.length;
     const H = rows.map((row, i) => row.map((value, j) => component === 'real'
       ? mul(add(value, conj(rows[j][i])), .5) : mul(sub(value, conj(rows[j][i])), { re: 0, im: -.5 })));
-    const { B, scale } = normalized(H), eig = eigenbasis(B);
+    const operator = complexDomain ? H : H.map(row => row.map(value => z(value).re));
+    const { B, scale } = normalized(operator), eig = eigenbasis(B);
     const order = eig.values.map((v, i) => ({ value: v.re * scale, i })).sort((a, b) => a.value - b.value);
     const values = order.map(x => x.value), Q = eig.V.map(row => order.map(x => row[x.i]));
     const D = zeros(n, n); values.forEach((v, i) => D[i][i] = v);
-    const chosen = principal ? D : H;
+    const chosen = principal ? D : operator;
     let G;
     if (!complexDomain) G = chosen.map(row => row.map(v => z(v).re));
     else {
@@ -320,7 +325,7 @@
       result.determinant = T.det(tensor(rows));
       result.determinant = typeof result.determinant === 'number' ? result.determinant : { re: result.determinant.re, im: result.determinant.im };
       if (result.hermitian) {
-        const values = form(rows).eigenvalues, tolerance = rows.length * EPS * Math.max(...values.map(Math.abs));
+        const values = form(rows, 'real', false, !isReal(rows)).eigenvalues, tolerance = rows.length * EPS * Math.max(...values.map(Math.abs));
         const positive = values.filter(v => v > tolerance).length, negative = values.filter(v => v < -tolerance).length;
         result.definiteness = positive && negative ? 'Indefinite' : positive === rows.length ? 'Positive definite' : negative === rows.length ? 'Negative definite' : positive ? 'Positive semidefinite' : negative ? 'Negative semidefinite' : 'Zero';
       }

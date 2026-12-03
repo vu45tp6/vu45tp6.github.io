@@ -4,8 +4,46 @@
   if (!app) return;
   const $ = id => document.getElementById(id), lab = window.MatrixEngine, tex = window.MatrixTypesetting;
   let view = location.hash === '#quadratic-form' ? 'quadratic' : 'decomposition';
-  let state, sequence = 0, proofJob, plotlyPromise, domainChosen = false, sliceKey = '';
+  let state, sequence = 0, proofJob, plotlyPromise, plotCache, domainChosen = false, sliceKey = '';
   let free = [], dimension = 0, fixed = {};
+  let computeWorker, computeSequence = 0, fallbackSession, proofWorker, proofSource;
+  const computeJobs = new Map(), proofCache = new Map();
+  function compute(action, payload) {
+    const fallback = () => {
+      app.dataset.execution = 'main';
+      fallbackSession ||= MatrixComputation.createSession();
+      return Promise.resolve().then(() => fallbackSession.run(action, payload));
+    };
+    if (!window.Worker) return fallback();
+    if (!computeWorker) {
+      try { computeWorker = new Worker('/js/matrix/compute-worker.js?v=20261203-1'); } catch (_) { return fallback(); }
+      app.dataset.execution = 'worker';
+      computeWorker.onmessage = event => {
+        const job = computeJobs.get(event.data.id);
+        if (!job) return;
+        clearTimeout(job.timer); computeJobs.delete(event.data.id);
+        if (event.data.error) job.reject(new Error(event.data.error)); else job.resolve(event.data.result);
+      };
+      computeWorker.onerror = () => stopCompute('背景計算模組載入失敗，請重新整理後重試。');
+    }
+    return new Promise((resolve, reject) => {
+      const id = ++computeSequence, timer = setTimeout(() => stopCompute('計算時間過長，請調整輸入後重試。'), 20000);
+      computeJobs.set(id, { resolve, reject, timer });
+      try { computeWorker.postMessage({ id, action, payload }); }
+      catch (_) { clearTimeout(timer); computeJobs.delete(id); reject(new Error('無法傳送計算資料。')); }
+    });
+  }
+  function stopCompute(message) {
+    computeWorker?.terminate(); computeWorker = null;
+    for (const job of computeJobs.values()) { clearTimeout(job.timer); job.reject(new Error(message)); }
+    computeJobs.clear();
+  }
+  function cancelProof() {
+    if (!proofJob) return;
+    const job = proofJob; proofJob = null; clearTimeout(job.timer);
+    job.worker.terminate(); if (proofWorker === job.worker) proofWorker = null;
+    job.resolve({});
+  }
   function element(tag, className, content) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -58,8 +96,10 @@
     requestAnimationFrame(() => { if (window.Plotly && $('ml-plot')._fullLayout) Plotly.Plots.resize($('ml-plot')); });
   });
   function math(id, source, display = true) {
-    const host = $(id); host.dataset.tex = source;
+    const host = $(id);
+    if (host.dataset.tex === source && host.dataset.display === String(display) && host.childElementCount) return;
     katex.render(source, host, { displayMode: display, throwOnError: true, trust: false, strict: 'error' });
+    host.dataset.tex = source; host.dataset.display = String(display);
   }
   function setView() {
     const quadratic = view === 'quadratic';
@@ -75,18 +115,26 @@
     $('ml-output').hidden = quadratic || !state; $('ml-geometry').hidden = !quadratic || !state;
   }
   function exactProof(candidate, id) {
-    if (proofJob) { proofJob.worker.terminate(); clearTimeout(proofJob.timer); proofJob.resolve({}); proofJob = null; }
+    if (proofSource !== candidate.source) {
+      cancelProof(); proofWorker?.terminate(); proofWorker = null;
+      proofSource = candidate.source; proofCache.clear();
+    }
+    if (proofCache.has(candidate.result.method)) return Promise.resolve(proofCache.get(candidate.result.method));
+    cancelProof();
     return new Promise(resolve => {
       if (!window.Worker) return resolve({});
-      const worker = new Worker('/js/matrix/exact-worker.js?v=20261202-3');
-      function done(proof) {
+      try { proofWorker ||= new Worker('/js/matrix/exact-worker.js?v=20261203-1'); } catch (_) { return resolve({}); }
+      const worker = proofWorker;
+      function done(proof, cacheable = false) {
         if (proofJob && proofJob.worker === worker) { clearTimeout(proofJob.timer); proofJob = null; }
-        worker.terminate(); resolve(proof || {});
+        if (cacheable && proofSource === candidate.source) proofCache.set(candidate.result.method, proof);
+        resolve(proof || {});
       }
-      const timer = setTimeout(() => done({}), 4500);
+      function failed() { worker.terminate(); if (proofWorker === worker) proofWorker = null; done({}); }
+      const timer = setTimeout(failed, 4500);
       proofJob = { worker, timer, resolve };
-      worker.onmessage = event => { if (event.data.id === id) done(event.data.proof); };
-      worker.onerror = () => done({});
+      worker.onmessage = event => { if (event.data.id === id) done(event.data.proof, true); };
+      worker.onerror = failed;
       worker.postMessage({ id, input: candidate.parsed.exact, result: candidate.result, properties: candidate.properties });
     });
   }
@@ -94,20 +142,26 @@
     const result = state.result, props = state.properties, proof = state.proof;
     $('ml-decomposition').dataset.method = result.method; $('ml-decomposition').dataset.status = result.status;
     $('ml-decomposition').dataset.exact = String(Boolean(proof.exact));
-    $('ml-equation').replaceChildren(); $('ml-unavailable').hidden = result.status === 'ok';
+    $('ml-unavailable').hidden = result.status === 'ok';
     if (result.status === 'ok') math('ml-equation', tex.equation(state.rows, result, state.input, proof));
-    else $('ml-unavailable').textContent = result.status === 'warning' ? '無法得到穩定的數值結果。' : result.note || '此矩陣不適用所選的分解。';
+    else {
+      $('ml-equation').replaceChildren();
+      $('ml-unavailable').textContent = result.status === 'warning' ? '無法得到穩定的數值結果。' : result.note || '此矩陣不適用所選的分解。';
+    }
     const rank = proof.rank === undefined ? props.rank : proof.rank, nullity = state.rows[0].length - rank;
+    const numericalRank = proof.rank === undefined;
     math('ml-dimension', 'A\\in\\mathbb ' + (state.parsed.isReal ? 'R' : 'C') + '^{' + props.shape[0] + '\\times ' + props.shape[1] + '}');
-    math('ml-rank', '\\operatorname{rank}(A)=' + rank);
-    math('ml-nullity', '\\dim\\ker A=' + nullity);
+    $('ml-rank-title').textContent = numericalRank ? 'Numerical rank' : 'Rank';
+    $('ml-nullity-title').textContent = numericalRank ? 'Numerical nullity' : 'Nullity';
+    math('ml-rank', '\\operatorname{rank}' + (numericalRank ? '_{\\mathrm{num}}' : '') + '(A)=' + rank);
+    math('ml-nullity', (numericalRank ? '\\operatorname{nullity}_{\\mathrm{num}}(A)' : '\\dim\\ker A') + '=' + nullity);
     const types = [];
     if (props.shape[0] !== props.shape[1]) types.push('Rectangular');
     else {
       if (props.hermitian) types.push(props.isReal ? 'Symmetric' : 'Hermitian');
       else if (props.normal && proof.normal !== false) types.push('Normal');
       else types.push('General');
-      if (rank < props.shape[0]) types.push('Singular');
+      if (rank < props.shape[0]) types.push(numericalRank ? 'Numerically singular' : 'Singular');
       if (props.definiteness && props.definiteness !== 'Zero') types.push(props.definiteness);
     }
     $('ml-matrix-type').textContent = types.join(', ');
@@ -189,32 +243,39 @@
     }
     const part = $('ml-component').value, c = lab.scalar($('ml-level').value), bound = Number($('ml-bound').value);
     if (!Number.isFinite(bound) || bound < .5 || bound > 1000) throw new Error('範圍須介於 0.5 與 1000。');
-    const form = lab.form(state.rows, part, principal, complex);
     const offsets = Array.from({ length: total }, (_, j) => free.includes(j) ? 0 : lab.scalar(fixed[j] || '0'));
     const vector = principal ? (complex ? 'u' : 'y') : (complex ? 'z' : 'x');
-    const original = complex || !state.parsed.isReal ? 'z' : 'x';
-    const star = state.parsed.isReal && !complex ? '\\mathsf T' : '\\mathsf H';
+    const original = complex ? 'z' : 'x', restricted = !complex && !state.parsed.isReal;
+    const star = complex ? '\\mathsf H' : '\\mathsf T';
     const symbol = part === 'imag' ? 'K' : 'H';
+    const componentMatrix = part === 'real' ? (props.hermitian ? 'A' : '\\frac{A+A^{\\mathsf H}}{2}') : '\\frac{A-A^{\\mathsf H}}{2\\mathrm i}';
+    const realOperator = '\\operatorname{Re}\\!\\left(' + componentMatrix + '\\right)';
     const functionName = (props.hermitian && part === 'real') || (state.parsed.isReal && !complex) ? 'q' : '\\operatorname{' + (part === 'real' ? 'Re' : 'Im') + '}q';
     math('ml-quadratic-equation', 'q(\\mathbf ' + original + ')=\\mathbf ' + original + '^{' + star + '}A\\mathbf ' + original);
     let coordinates;
     if (principal) {
-      const operator = props.hermitian && part === 'real' ? 'A' : symbol;
+      const operator = restricted ? 'B' : props.hermitian && part === 'real' ? 'A' : symbol;
       coordinates = '\\begin{aligned}\\mathbf ' + original + '&=Q\\mathbf ' + vector + ',\\quad \\mathbf ' + vector + '\\in\\mathbb ' + (complex ? 'C' : 'R') + '^{' + n + '}\\\\[.7em]Q^{' + star + '}' + operator + 'Q&=\\Lambda\\\\[.7em]' + functionName + '(Q\\mathbf ' + vector + ')&=\\sum_{i=1}^{' + n + '}\\lambda_i ' + (complex ? '|' + vector + '_i|^2' : vector + '_i^2');
-      if (operator !== 'A') coordinates += '\\\\[.7em]' + operator + '&=' + (part === 'real' ? '\\frac{A+A^{\\mathsf H}}{2}' : '\\frac{A-A^{\\mathsf H}}{2\\mathrm i}');
+      if (operator !== 'A') coordinates += '\\\\[.7em]' + operator + '&=' + (restricted ? realOperator : componentMatrix);
       coordinates += '\\end{aligned}';
     } else {
       coordinates = '\\mathbf ' + vector + '\\in\\mathbb ' + (complex ? 'C' : 'R') + '^{' + n + '}';
-      if (!props.hermitian && (!state.parsed.isReal || complex)) coordinates += ',\\quad ' + functionName + '(\\mathbf ' + vector + ')=\\mathbf ' + vector + '^{\\mathsf H}' + symbol + '\\mathbf ' + vector + ',\\quad ' + symbol + '=' + (part === 'real' ? '\\frac{A+A^{\\mathsf H}}{2}' : '\\frac{A-A^{\\mathsf H}}{2\\mathrm i}');
+      if (restricted) coordinates += ',\\quad ' + functionName + '(\\mathbf ' + vector + ')=\\mathbf ' + vector + '^{\\mathsf T}B\\mathbf ' + vector + ',\\quad B=' + realOperator;
+      else if (!props.hermitian && (!state.parsed.isReal || complex)) coordinates += ',\\quad ' + functionName + '(\\mathbf ' + vector + ')=\\mathbf ' + vector + '^{\\mathsf H}' + symbol + '\\mathbf ' + vector + ',\\quad ' + symbol + '=' + componentMatrix;
     }
     math('ml-coordinate-equation', coordinates);
     const restrictions = offsets.map((value, j) => free.includes(j) ? null : variable(j).latex + '=' + tex.scalarToken(fixed[j] || '0')).filter(Boolean);
     const level = dimension === 3 ? functionName + '(' + (principal ? 'Q' : '') + '\\mathbf ' + vector + ')=c' : 'h=' + functionName + '(' + (principal ? 'Q' : '') + '\\mathbf ' + vector + '),\\quad h=c';
     math('ml-slice-equation', restrictions.concat(level).join(',\\quad '));
     $('ml-plot-panel').hidden = false; $('ml-plot').hidden = false;
-    const Plotly = await loadPlotly();
+    const payload = { source: state.source, component: part, principal, complex, free, offsets, c, bound };
+    const key = JSON.stringify(payload);
+    const sampling = plotCache?.key === key ? Promise.resolve(plotCache.slice) : compute('plot', payload).then(slice => {
+      if (id === sequence) plotCache = { key, slice };
+      return slice;
+    });
+    const [Plotly, slice] = await Promise.all([loadPlotly(), sampling]);
     if (id !== sequence) return;
-    const slice = MatrixPlots.sliceData(form.G, free, offsets, c, bound);
     const styles = getComputedStyle(document.documentElement), foreground = styles.getPropertyValue('--ml-ink').trim(), grid = styles.getPropertyValue('--ml-line').trim();
     const axis = label => ({ title: { text: label }, range: [-bound, bound], gridcolor: grid, zerolinecolor: grid, backgroundcolor: 'rgba(0,0,0,0)' });
     const layout = { autosize: true, margin: { l: 30, r: 30, t: 10, b: 30 }, paper_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Arial, sans-serif', color: foreground, size: 12 },
@@ -229,14 +290,17 @@
   async function calculate(event) {
     if (event) event.preventDefault();
     const id = ++sequence;
+    cancelProof();
     $('ml-run').disabled = true; $('ml-plot-run').disabled = true;
     $('ml-run').textContent = '計算中'; $('ml-plot-run').textContent = '計算中';
     $('ml-status').textContent = '計算中'; $('ml-error').hidden = true; app.setAttribute('aria-busy', 'true');
     try {
-      const parsed = lab.parseInput($('ml-matrix').value), properties = lab.properties(parsed.rows);
-      const candidate = { parsed, rows: parsed.rows, properties, input: tex.inputMatrix($('ml-matrix').value, parsed.rows, parsed), proof: {} };
+      const source = $('ml-matrix').value, { parsed, properties } = await compute('analyze', { source });
+      if (id !== sequence) return;
+      const candidate = { source, parsed, rows: parsed.rows, properties, input: tex.inputMatrix(source, parsed.rows, parsed), proof: {} };
       if (view === 'decomposition') {
-        candidate.result = lab.decompose(parsed.rows, $('ml-method').value);
+        candidate.result = await compute('decompose', { source, method: $('ml-method').value });
+        if (id !== sequence) return;
         candidate.proof = await exactProof(candidate, id);
       }
       if (id !== sequence) return;
