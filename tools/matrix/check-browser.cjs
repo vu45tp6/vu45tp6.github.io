@@ -26,7 +26,7 @@ const server=http.createServer((request,response)=>{
   page.on('response',response=>{if(response.url().startsWith(base)&&response.status()>=400)failures.push(response.url());});
   await context.addInitScript(()=>{const NativeWorker=window.Worker;window.__workers=[];window.Worker=class extends NativeWorker{constructor(url,...args){super(url,...args);this.__url=String(url);this.__plots=0;window.__workers.push(this);}postMessage(...args){if(args[0].action==='plot')this.__plots++;return super.postMessage(...args);}};});
   await page.goto(base+'/about/',{waitUntil:'networkidle'});assert(await page.locator('#banner').isVisible());
-  assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/img/fluid.png');
+  assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'data:,');
   await page.locator('#navbar a[href="/matrix/"]').click();
   const ready=async()=>{await page.waitForFunction(()=>document.getElementById('matrix-lab')?.getAttribute('aria-busy')==='false');assert(await page.locator('#ml-error').isHidden(),await page.locator('#ml-error').textContent());};await ready();
   assert.equal(await page.locator('#matrix-lab').getAttribute('data-execution'),'worker');
