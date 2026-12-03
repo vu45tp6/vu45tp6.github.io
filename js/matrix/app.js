@@ -16,7 +16,7 @@
     };
     if (!window.Worker) return fallback();
     if (!computeWorker) {
-      try { computeWorker = new Worker('/js/matrix/compute-worker.js?v=20261203-1'); } catch (_) { return fallback(); }
+      try { computeWorker = new Worker('/js/matrix/compute-worker.js?v=20261203-2'); } catch (_) { return fallback(); }
       app.dataset.execution = 'worker';
       computeWorker.onmessage = event => {
         const job = computeJobs.get(event.data.id);
@@ -55,8 +55,8 @@
     const valid = /^\d+$/.test(source) && Number.isInteger(size) && size >= 1 && size <= 12;
     $('ml-template-size').setAttribute('aria-invalid', String(!valid)); $('ml-copy-template').disabled = !valid;
     $('ml-template-preview').hidden = !valid;
-    $('ml-template-hint').textContent = valid ? '將 0 改成數值。' : 'n 請輸入 1～12 的整數。';
-    $('ml-copy-template').textContent = '複製格式'; $('ml-template-status').textContent = '';
+    $('ml-template-size').title = valid ? '' : 'n 請輸入 1～12 的整數。';
+    $('ml-copy-template').textContent = '複製格式'; $('ml-template-status').textContent = valid ? '' : 'n 請輸入 1～12 的整數。';
     if (!valid) { $('ml-template-preview').textContent = ''; return; }
     const row = Array(size).fill('0').join(' ');
     $('ml-template-preview').textContent = '[' + Array(size).fill(row).join(';\n ') + ']';
@@ -123,7 +123,7 @@
     cancelProof();
     return new Promise(resolve => {
       if (!window.Worker) return resolve({});
-      try { proofWorker ||= new Worker('/js/matrix/exact-worker.js?v=20261203-1'); } catch (_) { return resolve({}); }
+      try { proofWorker ||= new Worker('/js/matrix/exact-worker.js?v=20261203-2'); } catch (_) { return resolve({}); }
       const worker = proofWorker;
       function done(proof, cacheable = false) {
         if (proofJob && proofJob.worker === worker) { clearTimeout(proofJob.timer); proofJob = null; }

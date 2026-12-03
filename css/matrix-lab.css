@@ -43,7 +43,6 @@
 .matrix-app form #ml-copy-template { min-height:44px; padding:8px 12px; border-color:var(--ml-control); background:var(--ml-bg); color:var(--ml-ink); font-size:14px; }
 .matrix-app form #ml-copy-template:disabled { cursor:default; }
 #ml-template-preview { max-height:136px; margin:0; padding:10px 12px; overflow:auto; border:1px solid var(--ml-line); border-radius:6px; background:var(--ml-bg); color:var(--ml-ink); font:14px/1.7 Consolas,monospace; white-space:pre; }
-.ml-template-hint { margin:7px 0 0; font-size:13px; color:var(--ml-muted); }
 .ml-method-row { display:flex; align-items:start; gap:14px; }
 #ml-method { width:100%; min-width:0; min-height:56px; font-size:15px; padding-right:28px; }
 .ml-plot-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
