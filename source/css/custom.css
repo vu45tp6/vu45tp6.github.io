@@ -67,3 +67,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 767px) {
+  #banner[style*="/img/mathematics/quadratic-form/four-subspaces.png"] {
+    height: 35vh !important;
+    min-height: 260px;
+  }
+}
