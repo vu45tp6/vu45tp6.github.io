@@ -47,108 +47,36 @@
     };
   }
   function bowl(colors) {
-    // The article's fixed 2-by-2 example: x=Qy, q=9*y1^2+y2^2.
-    // Polar sampling gives the horizontal section a smooth boundary.
-    const x = [], y = [], z = [];
-    for (let i = 0; i <= 44; i++) {
-      const r = Math.sqrt(2.2) * i / 44, xx = [], yy = [], zz = [];
-      for (let j = 0; j <= 96; j++) {
-        const angle = 2 * Math.PI * j / 96;
-        const u = r * Math.cos(angle) / 3, v = r * Math.sin(angle);
-        xx.push((u - v) / Math.SQRT2); yy.push((u + v) / Math.SQRT2); zz.push(r * r);
-      }
-      x.push(xx); y.push(yy); z.push(zz);
-    }
-    const ex = [], ey = [], ez = [];
-    for (let j = 0; j <= 240; j++) {
-      const angle = 2 * Math.PI * j / 240;
-      const u = Math.cos(angle) / 3, v = Math.sin(angle);
-      ex.push((u - v) / Math.SQRT2); ey.push((u + v) / Math.SQRT2); ez.push(1);
-    }
-    return [
-      { ...surfaceStyle(colors.surface, .84), x, y, z,
-        hovertemplate: 'x₁: %{x:.3f}<br>x₂: %{y:.3f}<br>q: %{z:.3f}<extra></extra>' },
-      { ...surfaceStyle(colors.plane, .24), x: [-1.2, 1.2], y: [-1.2, 1.2],
-        z: [[1, 1], [1, 1]], hoverinfo: 'skip' },
-      { type: 'scatter3d', mode: 'lines', x: ex, y: ey, z: ez,
-        line: { color: colors.ink, width: 6 }, name: 'q(x)=1',
-        hovertemplate: 'x₁: %{x:.3f}<br>x₂: %{y:.3f}<br>q = 1<extra></extra>' },
-      { type: 'scatter3d', mode: 'lines', x: ex, y: ey, z: ez.map(() => 0),
-        line: { color: colors.muted, width: 4, dash: 'dash' }, hoverinfo: 'skip' }
-    ];
+    const traces = window.MatrixPlots.sliceData([[5, 4], [4, 5]], [0, 1], [0, 0], 1, 1.2).data;
+    Object.assign(traces[0], surfaceStyle(colors.surface, .9));
+    traces[2].line.color = colors.ink;
+    return traces;
   }
   function ellipsoid(colors) {
-    // Use the same real quadric sampler and eigensolver as /matrix/.
-    const sampled = window.MatrixPlots.sliceData(A3, [0, 1, 2], [0, 0, 0], 1, 1.5).data[0];
-    // Weld the duplicate seam and pole vertices before shading the closed surface.
-    const rows = sampled.z.length, columns = sampled.z[0].length - 1;
-    const x = [], y = [], z = [], i = [], j = [], k = [];
-    const vertex = (row, column) => {
-      x.push(sampled.x[row][column]); y.push(sampled.y[row][column]); z.push(sampled.z[row][column]);
-      return x.length - 1;
-    };
-    const top = vertex(0, 0);
-    for (let row = 1; row < rows - 1; row++) for (let column = 0; column < columns; column++) vertex(row, column);
-    const bottom = vertex(rows - 1, 0);
-    const index = (row, column) => 1 + (row - 1) * columns + column % columns;
-    function face(a, b, c) {
-      const u = [x[b]-x[a], y[b]-y[a], z[b]-z[a]], v = [x[c]-x[a], y[c]-y[a], z[c]-z[a]];
-      const normal = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
-      const center = [x[a]+x[b]+x[c], y[a]+y[b]+y[c], z[a]+z[b]+z[c]];
-      if (normal.reduce((sum, value, axis) => sum + value * center[axis], 0) < 0) [b, c] = [c, b];
-      i.push(a); j.push(b); k.push(c);
-    }
-    for (let column = 0; column < columns; column++) {
-      face(top, index(1, column), index(1, column + 1));
-      face(bottom, index(rows - 2, column), index(rows - 2, column + 1));
-      for (let row = 1; row < rows - 2; row++) {
-        const a = index(row, column), b = index(row, column + 1);
-        const c = index(row + 1, column), d = index(row + 1, column + 1);
-        face(a, c, b); face(b, c, d);
-      }
-    }
-    const { lighting, lightposition } = surfaceStyle(colors.surface, .8);
-    const traces = [{
-      type: 'mesh3d', x, y, z, i, j, k, color: colors.surface, opacity: 1,
-      flatshading: false, lighting, lightposition,
-      hovertemplate: 'x₁: %{x:.3f}<br>x₂: %{y:.3f}<br>x₃: %{z:.3f}<extra></extra>'
-    }];
-    const analysis = window.MatrixLab.analyze(A3);
-    const styles = ['solid', 'dash', 'dot'];
-    analysis.eigenvalues.forEach((lambda, j) => {
-      const length = 1 / Math.sqrt(lambda);
-      const points = [-1.18, 0, 1.18].map(t => analysis.Q.map(row => t * row[j] * length));
-      traces.push({
-        type: 'scatter3d', mode: 'lines+markers+text',
-        x: points.map(p => p[0]), y: points.map(p => p[1]), z: points.map(p => p[2]),
-        line: { color: j === 0 ? colors.ink : colors.muted, width: 5, dash: styles[j] },
-        marker: { color: colors.ink, size: [2.5, 0, 2.5] },
-        text: [['q₁', 'q₂', 'q₃'][j], '', ['q₁', 'q₂', 'q₃'][j]], textposition: 'top center',
-        textfont: { color: colors.ink, size: 15 },
-        hovertemplate: 'λ: ' + lambda.toFixed(3) + '<br>半軸長: ' + length.toFixed(3) + '<extra></extra>'
-      });
-    });
+    const traces = window.MatrixPlots.sliceData(A3, [0, 1, 2], [0, 0, 0], 1, 1.5).data;
+    traces.forEach(trace => Object.assign(trace, surfaceStyle(colors.surface, 1)));
     return traces;
   }
   function layout(figure, colors) {
+    // Match the axes, automatic tick spacing, camera and aspect policy in /matrix/.
     const three = figure.dataset.qfKind === 'ellipsoid', bound = three ? 1.5 : 1.2;
-    const axis = title => ({
-      title: { text: title, font: { size: 16 } }, range: [-bound, bound],
-      tickvals: [-1, 0, 1], gridcolor: colors.grid, zerolinecolor: colors.line,
-      showbackground: false, showspikes: false, ticks: '', color: colors.ink
+    const axis = label => ({
+      title: { text: label }, range: [-bound, bound],
+      gridcolor: colors.grid, zerolinecolor: colors.grid, backgroundcolor: 'rgba(0,0,0,0)'
     });
     return {
-      autosize: true, margin: { l: 12, r: 12, t: 12, b: 18 }, showlegend: false,
+      autosize: true, margin: { l: 30, r: 30, t: 10, b: 30 },
       paper_bgcolor: 'rgba(0,0,0,0)',
-      font: { family: 'Arial, sans-serif', size: 13, color: colors.ink },
+      font: { family: 'Arial, sans-serif', color: colors.ink, size: 12 },
       uirevision: figure.dataset.qfKind,
       scene: {
-        uirevision: figure.dataset.qfKind, dragmode: 'orbit', bgcolor: 'rgba(0,0,0,0)',
+        uirevision: figure.dataset.qfKind,
         xaxis: axis('x₁'), yaxis: axis('x₂'),
-        zaxis: three ? axis('x₃') : { ...axis('h'), range: [0, 2.2], tickvals: [0, 1, 2] },
-        aspectmode: 'manual', aspectratio: { x: 1, y: 1, z: three ? 1 : .8 },
-        camera: { eye: { x: 1.3, y: three ? -1.3 : 1.3, z: .97 } }
-      }
+        zaxis: three ? axis('x₃') : { title: { text: 'q' }, gridcolor: colors.grid, zerolinecolor: colors.grid },
+        bgcolor: 'rgba(0,0,0,0)', aspectmode: three ? 'cube' : 'auto',
+        camera: { eye: { x: 1.55, y: 1.55, z: 1.15 } }
+      },
+      showlegend: false
     };
   }
   function svgNode(tag, attributes = {}, text) {
@@ -215,7 +143,7 @@
       if (camera) nextLayout.scene.camera = structuredClone(camera);
       await window.Plotly.react(state.plot, data, nextLayout, {
         responsive: true, displaylogo: false, scrollZoom: true,
-        modeBarButtons: [['resetCameraDefault3d', 'toImage']],
+        modeBarButtons: [['toImage']],
         toImageButtonOptions: { format: 'png', filename: 'quadratic-' + figure.dataset.qfKind, width: 1200, height: 900, scale: 1.5 }
       });
       figure.dataset.ready = 'true';
