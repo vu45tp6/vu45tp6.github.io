@@ -354,6 +354,7 @@ navbar:
     - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill" }
     - { key: "about", link: "/about/", icon: "iconfont icon-user-fill" }
     - { key: "matrix", name: "工具", link: "/matrix/", icon: "iconfont icon-chart" }
+    - { key: "skateboarding", name: "滑板", link: "/skateboarding/", icon: "iconfont icon-list" }
     #- { key: "links", link: "/links/", icon: "iconfont icon-link-fill" }
 
 # 搜索功能，基於 hexo-generator-search 插件，若已安裝其他搜索插件請關閉此功能，以避免生成多餘的索引文件
