@@ -1,14 +1,14 @@
 ---
 title: "二次型的幾何意義"
 date: 2026-12-04 19:40:00
-updated: 2026-12-04 21:00:45
+updated: 2026-12-04 21:31:56
 tags: ["線性代數", "二次型", "矩陣分解"]
 categories: ["Mathematics/數學"]
 banner_img: /img/mathematics/quadratic-form/four-subspaces.png
 mathjax: true
 ---
 
-<link rel="stylesheet" href="/css/quadratic-article.css?v=20261204-1">
+<link rel="stylesheet" href="/css/quadratic-article.css?v=20261204-3">
 
 二次型（quadratic form）將向量 $x$ 對應到一個數值 $q(x)=x^TAx$。當 $A$ 是實對稱矩陣時，二次型的曲面、等高線與等位曲面，會直接反映矩陣的特徵值、特徵向量與正定性。
 
@@ -397,7 +397,7 @@ $$
     <div class="qf-plot" role="img" aria-label="二次型曲面、水平截面與等高線，可拖曳旋轉與縮放" aria-describedby="qf-caption-surface"></div>
     <div class="qf-fallback"><img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/surface-level.png" alt="二次型的碗狀曲面與高度為一的水平面相交，交線為橢圓" width="2000" height="1500"></div>
   </div>
-  <figcaption class="image-caption post-image-caption" id="qf-caption-surface">圖一、曲面與水平面 h = 1 的交線；底部虛線是它在座標平面上的等高線。</figcaption>
+  <figcaption class="image-caption post-image-caption" id="qf-caption-surface">圖一、二次型曲面與水平面 h = 1 的交線。</figcaption>
 </figure>
 
 對前面的二階矩陣，取 $c=1$，原座標中的等高線為
@@ -467,10 +467,10 @@ $$
 <figure class="post-figure qf-figure" data-qf-kind="ellipsoid">
   <div class="qf-toolbar" hidden><span>拖曳旋轉 · 滾輪或雙指縮放</span><button type="button" data-qf-fullscreen>全螢幕</button></div>
   <div class="qf-stage">
-    <div class="qf-plot" role="img" aria-label="三階正定矩陣的橢球等位曲面與三條主軸，可拖曳旋轉與縮放" aria-describedby="qf-caption-ellipsoid"></div>
+    <div class="qf-plot" role="img" aria-label="三階正定矩陣的橢球等位曲面，可拖曳旋轉與縮放" aria-describedby="qf-caption-ellipsoid"></div>
     <div class="qf-fallback"><img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/ellipsoid.png" alt="三階正定矩陣所對應的橢球等位曲面，以三種線型標示互相垂直的主軸" width="2000" height="1500"></div>
   </div>
-  <figcaption class="image-caption post-image-caption" id="qf-caption-ellipsoid">圖三、q(x) = 1 的橢球面；q₁、q₂、q₃ 標示三個主軸方向。</figcaption>
+  <figcaption class="image-caption post-image-caption" id="qf-caption-ellipsoid">圖三、三個變數的二次型在 q(x) = 1 時形成橢球面。</figcaption>
 </figure>
 
 兩個變數時，函數曲面可以用水平面切出橢圓；三個變數時，固定函數值所得到的等位曲面，則是三維空間中的橢球面。
@@ -511,4 +511,4 @@ $$
 
 5. ccjou，〈[二次型與正定矩陣](https://ccjou.wordpress.com/2009/10/21/二次型與正定矩陣/)〉，《線代啟示錄》，2009-10-21。
 
-<script src="/js/quadratic-article.js?v=20261204-1" defer></script>
+<script src="/js/quadratic-article.js?v=20261204-3" defer></script>
