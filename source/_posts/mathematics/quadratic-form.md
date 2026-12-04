@@ -1,5 +1,5 @@
 ---
-title: "從矩陣分解到橢球：二次型的幾何意義"
+title: "二次型的幾何意義"
 date: 2026-12-04 19:40:00
 updated: 2026-12-04 19:40:00
 tags: ["線性代數", "二次型", "矩陣分解"]
@@ -8,13 +8,9 @@ banner_img: /img/mathematics/quadratic-form/four-subspaces.png
 mathjax: true
 ---
 
-## 為什麼做這個工具？
+二次型（quadratic form）將向量 $x$ 對應到一個數值 $q(x)=x^TAx$。當 $A$ 是實對稱矩陣時，二次型的曲面、等高線與等位曲面，會直接反映矩陣的特徵值、特徵向量與正定性。
 
-在看 Gilbert Strang 的線性代數課程與筆記時，我很喜歡其中一段安排：從特徵值與對角化出發，接著討論對稱矩陣、正定性，再把矩陣寫成二次型，觀察它的曲面與截面。原本看起來像代數運算的矩陣分解，到了這裡，就能用圖形理解它在做什麼。
-
-我做的 [Quadratic form 工具](/matrix/#quadratic-form)，就是想把這段過程畫出來。輸入矩陣與指定的數值，就能觀察二次型的曲面、等高線或等位曲面；也能切換座標，對照特徵值、特徵向量與圖形之間的關係。搭配 [Matrix decomposition](/matrix/#matrix-decomposition)，可以先看分解，再看同一個矩陣對應的幾何形狀。
-
-以下依照筆記的脈絡，從實對稱矩陣開始說明。
+透過正交對角化，可以找出圖形的主軸方向；再固定函數值，就能看出橢圓或橢球的半軸長如何由特徵值決定。
 
 ## 從對角化到對稱矩陣
 
@@ -78,7 +74,7 @@ q(x)&=x^TQ\Lambda Q^Tx\\\\
 \end{aligned}
 $$
 
-交叉項消失了。這裡的分解讓我們找到一組適合觀察圖形的座標：**沿著特徵向量的方向看，二次型就是各個平方項乘上對應的特徵值。**
+交叉項消失了。分解給出一組適合觀察圖形的座標：**沿著特徵向量的方向看，二次型就是各個平方項乘上對應的特徵值。**
 
 ## 正定性如何反映在曲面上？
 
@@ -90,7 +86,7 @@ $$
 
 就稱 $A$ 為**正定矩陣（positive definite matrix）**。由剛才的平方和可以看出，這等價於所有特徵值都大於零。
 
-筆記第 27 講使用的例子，很適合看出這個差別：<sup id="cite-ref-2">[[2]](#ref-2)</sup>
+以這個二階實對稱矩陣為例：<sup id="cite-ref-2">[[2]](#ref-2)</sup>
 
 $$
 A=\begin{bmatrix}2&6\\\\6&d\end{bmatrix}.
@@ -132,7 +128,7 @@ $$
   <figcaption class="image-caption post-image-caption">圖一、曲面與水平面 h = 1 的交線；底部虛線是它在座標平面上的等高線。</figcaption>
 </figure>
 
-以 Strang 教材中的矩陣為例：<sup id="cite-ref-3">[[3]](#ref-3)</sup>
+例如，取矩陣：<sup id="cite-ref-3">[[3]](#ref-3)</sup>
 
 $$
 A=\begin{bmatrix}5&4\\\\4&5\end{bmatrix}.
@@ -182,7 +178,7 @@ $$
 
 如果 $x=(x\_1,x\_2,x\_3)^T$，完整的函數圖形還需要加上函數值這個維度。工具在這裡固定 $q(x)=c$，直接畫出三維空間中的等位曲面。
 
-筆記使用的三階矩陣是
+再看一個三階實對稱矩陣：
 
 $$
 A=\begin{bmatrix}
@@ -207,13 +203,15 @@ $$
 這是一個橢球面，三個主軸沿著三個特徵向量，半軸長依序約為 $1.307$、$0.707$ 與 $0.541$。
 
 <figure class="post-figure">
-  <img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/ellipsoid.png" alt="三階正定矩陣所對應的橢球等位曲面，三條彩色線標示互相垂直的主軸" width="2000" height="1500">
+  <img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/ellipsoid.png" alt="三階正定矩陣所對應的橢球等位曲面，以三種線型標示互相垂直的主軸" width="2000" height="1500">
   <figcaption class="image-caption post-image-caption">圖三、三個變數的二次型在 q(x) = 1 時形成橢球面，三條線標示主軸方向。</figcaption>
 </figure>
 
-兩個變數時，我們畫出曲面，再用水平面切出橢圓；三個變數時，則固定函數值，在三維空間中觀察橢球面。這就是工具中兩種圖形的差別。
+兩個變數時，函數曲面可以用水平面切出橢圓；三個變數時，固定函數值所得到的等位曲面，則是三維空間中的橢球面。
 
-## 在工具裡對照分解與圖形
+## 工具操作
+
+[Quadratic form](/matrix/#quadratic-form) 可輸入矩陣、指定函數值 $c$，並切換原座標與主軸座標。[Matrix decomposition](/matrix/#matrix-decomposition) 則可查看矩陣分解、特徵值與特徵向量。
 
 可以先用上面的二階矩陣試一次：
 
@@ -235,14 +233,10 @@ $$
 
 矩陣請使用半形符號輸入，空格分隔同一列的元素，分號分隔不同列。當矩陣正定時，也可以試著改變 $c$：取正值時得到不同大小的橢圓或橢球；取零時只剩原點；取負值時沒有滿足等式的實數點。
 
-這個工具想呈現的，就是從 $A=Q\Lambda Q^T$ 到 $x^TAx=c$ 之間的連結：分解中的方向與數值，可以直接在圖形的主軸與長短上看見。
-
 ## 參考資料
-
-本文依《Linear Algebra Note II》第 17、22 講，以及《Linear Algebra Note III》第 25、27 講的脈絡整理；三張示意圖使用 MATLAB 依文中矩陣繪製，文章背景取自 Strang《Introduction to Linear Algebra》第 4 版封面的四個基本子空間圖。
 
 1. <span id="ref-1"></span>Gilbert Strang，〈[Lecture 25: Symmetric Matrices and Positive Definiteness](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/)〉，MIT OpenCourseWare，18.06 Linear Algebra。[返回文章](#cite-ref-1)
 
 2. <span id="ref-2"></span>Gilbert Strang，〈[Lecture 27: Positive Definite Matrices and Minima](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/)〉，MIT OpenCourseWare，18.06 Linear Algebra。[返回文章](#cite-ref-2)
 
-3. <span id="ref-3"></span>Gilbert Strang，*Introduction to Linear Algebra*，第 4 版，Wellesley-Cambridge Press，2009，§6.4–6.5，特別是 pp. 346–348 的橢圓與主軸說明。[返回文章](#cite-ref-3)
+3. <span id="ref-3"></span>Gilbert Strang，*Introduction to Linear Algebra*，第 4 版，Wellesley-Cambridge Press，2009，§6.4–6.5，特別是 pp. 346–348 的橢圓與主軸說明。文章背景圖取自本書封面的四個基本子空間示意圖。[返回文章](#cite-ref-3)

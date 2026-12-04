@@ -123,11 +123,15 @@ publication:
     - source: _posts/music/shing02-luvsic-taipei.md
       route: 2026/07/12/music/shing02-luvsic-taipei/
       title: Shing02 × OMA × Spin Master A-1｜台北現場的《Luv(sic)》故事與〈My Message〉
+    - source: _posts/mathematics/quadratic-form.md
+      route: 2026/12/04/mathematics/quadratic-form/
+      title: 二次型的幾何意義
 
 # MathJax Configuration
 mathjax:
   enable: true
   per_page: true
+  packages: [ams]
   engine: mathjax
   mathjax:
     lib: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
