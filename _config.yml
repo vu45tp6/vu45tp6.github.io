@@ -120,6 +120,9 @@ publication:
     - source: _posts/sk8/SLUGGISH.md
       route: 2026/07/12/sk8/SLUGGISH/
       title: 慢慢滑，比較快：SLUGGISH
+    - source: _posts/music/shing02-luvsic-taipei.md
+      route: 2026/07/12/music/shing02-luvsic-taipei/
+      title: Shing02 × OMA × Spin Master A-1｜台北現場的《Luv(sic)》故事與〈My Message〉
 
 # MathJax Configuration
 mathjax:
