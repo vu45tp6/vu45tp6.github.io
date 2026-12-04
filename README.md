@@ -32,9 +32,3 @@ The source workflow runs the same checks and saves the verified static output as
 ## Images
 
 Original images remain in `source/img/`. The image hook compresses only generated output, retains existing URLs and caches transforms locally. No original photo is overwritten.
-
-## Skateboarding directory
-
-`source/_data/skateboarding.yml` is the reviewed catalog. The standard Hexo generator `scripts/skateboarding.js` creates the directory and individual trick pages through Fluid's page layout. Add recorded variations to an existing base trick; Kickflip is grouped only by ordinary, Switch, Fakie and Nollie foot positions. Each example needs an original source and a playable local video or official embed. Do not infer unrecorded stance/direction combinations. The source date describes when the records were checked, not a promise of a globally complete trick list.
-
-Licensed local videos and their derived posters live in `source/skateboarding/media/`; author, original URL, license and edits are stored beside their catalog entries and displayed on the page. Other videos use the publisher's official player, loaded on request. The directory ships no download tool or cloud service. Browser checks cover filtering, foot positions, playback controls, player replacement, reduced motion and mobile layout; CI substitutes the external player API, while real publisher playback is checked manually before release.
