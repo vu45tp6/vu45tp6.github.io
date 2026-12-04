@@ -1,12 +1,14 @@
 ---
 title: "二次型的幾何意義"
 date: 2026-12-04 19:40:00
-updated: 2026-12-04 20:35:33
+updated: 2026-12-04 21:00:45
 tags: ["線性代數", "二次型", "矩陣分解"]
 categories: ["Mathematics/數學"]
 banner_img: /img/mathematics/quadratic-form/four-subspaces.png
 mathjax: true
 ---
+
+<link rel="stylesheet" href="/css/quadratic-article.css?v=20261204-1">
 
 二次型（quadratic form）將向量 $x$ 對應到一個數值 $q(x)=x^TAx$。當 $A$ 是實對稱矩陣時，二次型的曲面、等高線與等位曲面，會直接反映矩陣的特徵值、特徵向量與正定性。
 
@@ -389,9 +391,13 @@ $$
 
 將這條交線對應到 $x\_1,x\_2$ 平面，就得到二次型的等高線。若 $A$ 正定且 $c>0$，這條等高線是橢圓。
 
-<figure class="post-figure">
-  <img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/surface-level.png" alt="二次型的碗狀曲面與高度為一的水平面相交，交線為橢圓" width="2000" height="1500">
-  <figcaption class="image-caption post-image-caption">圖一、曲面與水平面 h = 1 的交線；底部虛線是它在座標平面上的等高線。</figcaption>
+<figure class="post-figure qf-figure" data-qf-kind="surface">
+  <div class="qf-toolbar" hidden><span>拖曳旋轉 · 滾輪或雙指縮放</span><button type="button" data-qf-fullscreen>全螢幕</button></div>
+  <div class="qf-stage">
+    <div class="qf-plot" role="img" aria-label="二次型曲面、水平截面與等高線，可拖曳旋轉與縮放" aria-describedby="qf-caption-surface"></div>
+    <div class="qf-fallback"><img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/surface-level.png" alt="二次型的碗狀曲面與高度為一的水平面相交，交線為橢圓" width="2000" height="1500"></div>
+  </div>
+  <figcaption class="image-caption post-image-caption" id="qf-caption-surface">圖一、曲面與水平面 h = 1 的交線；底部虛線是它在座標平面上的等高線。</figcaption>
 </figure>
 
 對前面的二階矩陣，取 $c=1$，原座標中的等高線為
@@ -408,9 +414,12 @@ $$
 
 特徵向量的正負號與排列可以不同；工具顯示的主軸順序可能與這裡不同，只要和對應的特徵值一致，就表示同一個二次型。
 
-<figure class="post-figure">
-  <img class="post-image" style="max-width:800px" src="/img/mathematics/quadratic-form/ellipse-principal.png" alt="同一橢圓在原座標中傾斜，在主軸座標中與座標軸對齊，半軸長分別為三分之一與一" width="2250" height="1144">
-  <figcaption class="image-caption post-image-caption">圖二、同一條橢圓改用主軸座標表示，交叉項消失，半軸長為 1/3 與 1。</figcaption>
+<figure class="post-figure qf-figure" data-qf-kind="ellipse">
+  <div class="qf-stage">
+    <div class="qf-plot" role="img" aria-label="同一條橢圓在原座標與主軸座標中的表示" aria-describedby="qf-caption-ellipse"></div>
+    <div class="qf-fallback"><img class="post-image" style="max-width:800px" src="/img/mathematics/quadratic-form/ellipse-principal.png" alt="同一橢圓在原座標中傾斜，在主軸座標中與座標軸對齊，半軸長分別為三分之一與一" width="2250" height="1144"></div>
+  </div>
+  <figcaption class="image-caption post-image-caption" id="qf-caption-ellipse">圖二、兩張圖使用相同的尺度。左圖虛線標示主軸方向，右圖的半軸長為 1/3 與 1。</figcaption>
 </figure>
 
 一般來說，當特徵值都為正、$c>0$ 時，
@@ -455,9 +464,13 @@ $$
 
 這是一個橢球面，三個主軸沿著三個特徵向量，半軸長依序約為 $1.307$、$0.707$ 與 $0.541$。
 
-<figure class="post-figure">
-  <img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/ellipsoid.png" alt="三階正定矩陣所對應的橢球等位曲面，以三種線型標示互相垂直的主軸" width="2000" height="1500">
-  <figcaption class="image-caption post-image-caption">圖三、三個變數的二次型在 q(x) = 1 時形成橢球面，三條線標示主軸方向。</figcaption>
+<figure class="post-figure qf-figure" data-qf-kind="ellipsoid">
+  <div class="qf-toolbar" hidden><span>拖曳旋轉 · 滾輪或雙指縮放</span><button type="button" data-qf-fullscreen>全螢幕</button></div>
+  <div class="qf-stage">
+    <div class="qf-plot" role="img" aria-label="三階正定矩陣的橢球等位曲面與三條主軸，可拖曳旋轉與縮放" aria-describedby="qf-caption-ellipsoid"></div>
+    <div class="qf-fallback"><img class="post-image post-image--landscape" src="/img/mathematics/quadratic-form/ellipsoid.png" alt="三階正定矩陣所對應的橢球等位曲面，以三種線型標示互相垂直的主軸" width="2000" height="1500"></div>
+  </div>
+  <figcaption class="image-caption post-image-caption" id="qf-caption-ellipsoid">圖三、q(x) = 1 的橢球面；q₁、q₂、q₃ 標示三個主軸方向。</figcaption>
 </figure>
 
 兩個變數時，函數曲面可以用水平面切出橢圓；三個變數時，固定函數值所得到的等位曲面，則是三維空間中的橢球面。
@@ -497,3 +510,5 @@ $$
 4. ccjou，〈[實對稱矩陣可正交對角化的證明](https://ccjou.wordpress.com/2011/02/09/實對稱矩陣可正交對角化的證明/)〉，《線代啟示錄》，2011-02-09。
 
 5. ccjou，〈[二次型與正定矩陣](https://ccjou.wordpress.com/2009/10/21/二次型與正定矩陣/)〉，《線代啟示錄》，2009-10-21。
+
+<script src="/js/quadratic-article.js?v=20261204-1" defer></script>
