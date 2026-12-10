@@ -501,7 +501,7 @@ $$
 
 ## 參考資料
 
-1. <span id="ref-1"></span>Gilbert Strang，*Introduction to Linear Algebra*，第4版，Wellesley-Cambridge Press，2009。§6.2 Diagonalizing a Matrix，pp. 298–300；§6.4 Symmetric Matrices，pp. 330–335；§6.5 Positive Definite Matrices，pp. 342–348。文章背景圖取自本書封面的四個基本子空間示意圖。[返回文章](#cite-ref-1)
+1. <span id="ref-1"></span>Gilbert Strang，*Introduction to Linear Algebra*，第4版，Wellesley-Cambridge Press，2009。§6.2 Diagonalizing a Matrix，pp. 298–300；§6.4 Symmetric Matrices，pp. 330–335；§6.5 Positive Definite Matrices，pp. 342–348。[返回文章](#cite-ref-1)
 
 2. ccjou，〈[實對稱矩陣可正交對角化的證明](https://ccjou.wordpress.com/2011/02/09/實對稱矩陣可正交對角化的證明/)〉，《線代啟示錄》，2011-02-09。
 
