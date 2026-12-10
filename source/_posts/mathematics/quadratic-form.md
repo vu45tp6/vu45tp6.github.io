@@ -125,7 +125,7 @@ $$
 
 如果特徵值重複，前面的相減不能直接推出正交。例如，單位矩陣$I\_2$的向量$(1,0)^T$與$(1,1)^T$都對應特徵值$1$，但兩者並不垂直。
 
-還需要說明的是：實對稱矩陣即使有重複特徵值，仍然能選出完整的$n$個單範正交特徵向量。這可以用逐次降低維度的方式證明。<sup id="cite-ref-3">[[3]](#ref-3)</sup>
+還需要說明的是：實對稱矩陣即使有重複特徵值，仍然能選出完整的$n$個單範正交特徵向量。這可以用逐次降低維度的方式證明。<sup id="cite-ref-1b">[[1]](#ref-1)</sup>
 
 先取一個長度為一的實特徵向量$q\_1$，滿足$Aq\_1=\lambda\_1q\_1$。令$W=q\_1^\perp$，即所有與$q\_1$垂直的向量所形成的子空間。對任意$w\in W$，
 
@@ -354,7 +354,7 @@ $$
 
 所以，實對稱矩陣正定，恰好等價於每一個特徵值都為正數。
 
-以這個二階實對稱矩陣為例：<sup id="cite-ref-2">[[2]](#ref-2)</sup>
+以這個二階實對稱矩陣為例：<sup id="cite-ref-1c">[[1]](#ref-1)</sup>
 
 $$
 A=\begin{bmatrix}2&6\\\\6&d\end{bmatrix}.
@@ -501,14 +501,10 @@ $$
 
 ## 參考資料
 
-1. <span id="ref-1"></span>Gilbert Strang，〈[Lecture 25: Symmetric Matrices and Positive Definiteness](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/)〉，MIT OpenCourseWare，18.06 Linear Algebra。[返回文章](#cite-ref-1)
+1. <span id="ref-1"></span>Gilbert Strang，*Introduction to Linear Algebra*，第4版，Wellesley-Cambridge Press，2009。§6.2 Diagonalizing a Matrix，pp. 298–300；§6.4 Symmetric Matrices，pp. 330–335；§6.5 Positive Definite Matrices，pp. 342–348。文章背景圖取自本書封面的四個基本子空間示意圖。[返回文章](#cite-ref-1)
 
-2. <span id="ref-2"></span>Gilbert Strang，〈[Lecture 27: Positive Definite Matrices and Minima](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/)〉，MIT OpenCourseWare，18.06 Linear Algebra。[返回文章](#cite-ref-2)
+2. ccjou，〈[實對稱矩陣可正交對角化的證明](https://ccjou.wordpress.com/2011/02/09/實對稱矩陣可正交對角化的證明/)〉，《線代啟示錄》，2011-02-09。
 
-3. <span id="ref-3"></span>Gilbert Strang，*Introduction to Linear Algebra*，第4版，Wellesley-Cambridge Press，2009，§6.2，pp. 298–300；§6.4，pp. 330–335；§6.5，pp. 342–348。分別說明特徵向量與對角化、實對稱矩陣的譜定理，以及正定性與主軸。文章背景圖取自本書封面的四個基本子空間示意圖。[返回文章](#cite-ref-3)
-
-4. ccjou，〈[實對稱矩陣可正交對角化的證明](https://ccjou.wordpress.com/2011/02/09/實對稱矩陣可正交對角化的證明/)〉，《線代啟示錄》，2011-02-09。
-
-5. ccjou，〈[二次型與正定矩陣](https://ccjou.wordpress.com/2009/10/21/二次型與正定矩陣/)〉，《線代啟示錄》，2009-10-21。
+3. ccjou，〈[二次型與正定矩陣](https://ccjou.wordpress.com/2009/10/21/二次型與正定矩陣/)〉，《線代啟示錄》，2009-10-21。
 
 <script src="/js/quadratic-article.js?v=20261204-3" defer></script>
