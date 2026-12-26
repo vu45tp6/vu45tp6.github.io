@@ -16,8 +16,6 @@ interface Props {
   image?: ImageMetadata | string;
   imageAlt?: string;
   type?: "website" | "article" | "profile";
-  /** Overrides the canonical URL, for a piece first published elsewhere. */
-  canonical?: string;
   noindex?: boolean;
   publishedTime?: Date;
   modifiedTime?: Date;
@@ -32,7 +30,6 @@ const {
   image,
   imageAlt,
   type = "website",
-  canonical: canonicalOverride,
   noindex = false,
   publishedTime,
   modifiedTime,
@@ -53,7 +50,7 @@ const card =
     : undefined;
 const socialImage = card?.src ?? (typeof image === "string" ? image : siteConfig.socialImage);
 const absoluteImage = new URL(socialImage, siteConfig.siteUrl).toString();
-const canonical = canonicalOverride ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const canonical = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
 const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
 const schema = structuredData ?? websiteSchema();
 ---

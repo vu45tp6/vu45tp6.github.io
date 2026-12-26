@@ -19,9 +19,6 @@ const blog = defineCollection({
       excerpt: z.string().default(""),
       /** 演出地點，連到場地官網，沒有官網就連 Google 地圖。 */
       venue: z.object({ name: z.string(), url: z.url() }).optional(),
-      seoTitle: z.string().optional(),
-      seoDescription: z.string().optional(),
-      canonical: z.url().optional(),
       date: z.coerce.date(),
       updated: z.coerce.date().optional(),
       readingTime: z.number().int().positive().optional(),
@@ -30,15 +27,6 @@ const blog = defineCollection({
       author: z.enum(slugs(authors)),
       thumbnail: image(),
       thumbnailAlt: z.string(),
-      imageCredit: z
-        .object({
-          caption: z.string().optional(),
-          author: z.string(),
-          authorUrl: z.url(),
-          source: z.string().default("Unsplash"),
-          sourceUrl: z.url(),
-        })
-        .optional(),
       featured: z.boolean().default(false),
       /** false 時不當作分類圖塊的封面。 */
       sectionCover: z.boolean().default(true),

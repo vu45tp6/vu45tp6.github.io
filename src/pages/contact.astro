@@ -5,7 +5,6 @@ import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { withBreadcrumbs } from "@/lib/schema";
 
-const endpoint = siteConfig.forms.contact;
 const crumbs = [{ label: "Home", href: "/" }, { label: "Contact" }];
 ---
 
@@ -21,10 +20,8 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Contact" }];
     <form
       class="grid gap-6 rounded-panel border border-line bg-surface p-6 sm:grid-cols-2 sm:p-10"
       method="post"
-      action={endpoint || undefined}
-      data-demo-form={endpoint ? undefined : ""}
-      data-send-form={endpoint ? "" : undefined}
-      data-needs-js={endpoint ? undefined : ""}
+      action={siteConfig.contactForm}
+      data-send-form
       data-success="Thanks, your message has been sent."
       data-error="Your message couldn't be sent. Please try again, or email me instead."
     >

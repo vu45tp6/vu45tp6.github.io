@@ -71,7 +71,7 @@ const schema = withBreadcrumbs(
     datePublished: post.date.toISOString(),
     dateModified: (post.updated ?? post.date).toISOString(),
     url,
-    mainEntityOfPage: post.canonical ?? url,
+    mainEntityOfPage: url,
     inLanguage: siteConfig.language,
     articleSection: category?.name,
     keywords: post.tags.map((tag) => getTag(tag)?.name ?? tag).join(", "),
@@ -87,12 +87,11 @@ const schema = withBreadcrumbs(
 ---
 
 <BaseLayout
-  title={post.seoTitle ?? post.title}
-  description={post.seoDescription ?? (post.excerpt || post.venue?.name)}
+  title={post.title}
+  description={post.excerpt || post.venue?.name}
   image={post.thumbnail}
   imageAlt={post.thumbnailAlt}
   type="article"
-  canonical={post.canonical}
   publishedTime={post.date}
   modifiedTime={post.updated}
   structuredData={schema}
@@ -172,19 +171,6 @@ const schema = withBreadcrumbs(
           class="aspect-[16/9] w-full"
         />
       </div>
-      {post.imageCredit && (
-        <figcaption class="mx-auto mt-4 max-w-2xl text-center text-sm text-muted">
-          {post.imageCredit.caption && <span>{post.imageCredit.caption} </span>}
-          Photo by{" "}
-          <a href={post.imageCredit.authorUrl} class="text-link" rel="noopener noreferrer">
-            {post.imageCredit.author}
-          </a>{" "}
-          on{" "}
-          <a href={post.imageCredit.sourceUrl} class="text-link" rel="noopener noreferrer">
-            {post.imageCredit.source}
-          </a>
-        </figcaption>
-      )}
     </figure>
 
     <div class="shell mt-14 grid grid-cols-[minmax(0,1fr)] gap-12 sm:mt-20 md:grid-cols-[minmax(0,1fr)_12rem] xl:grid-cols-[1fr_minmax(0,42rem)_1fr]">

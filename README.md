@@ -51,8 +51,6 @@ thumbnailAlt: 照片的文字描述
 
 文章下方的留言使用 [giscus](https://giscus.app)，存在這個 repo 的 Discussions。`commentsTerm` 讓搬過來的文章接回舊網址的留言，不要改動。資料夾改名後，那篇文章的留言會從頭開始。
 
-其他主題設定見 `CUSTOMIZATION.md`。
-
 ## 舊的 Hexo 部落格
 
 完整保留在 `backup/hexo-source`（原始碼，包含矩陣計算工具和〈二次型的幾何意義〉）和 `backup/hexo-main`（建置後的網頁）。

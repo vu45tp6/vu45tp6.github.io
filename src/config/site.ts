@@ -25,14 +25,8 @@ export const siteConfig = {
 
   email: "zc931114@gmail.com",
 
-  /**
-   * POST endpoints for the forms. Leave a value empty and that form runs in demo mode:
-   * it validates and confirms, but sends nothing.
-   */
-  forms: {
-    newsletter: "",
-    contact: "https://formspree.io/f/xljnawvv",
-  },
+  /** 聯絡表單送到這個 Formspree 網址。 */
+  contactForm: "https://formspree.io/f/xljnawvv",
 
   /** 文章下方的 giscus 留言，存在 GitHub Discussions。`repo` 留空就不顯示。 */
   comments: {

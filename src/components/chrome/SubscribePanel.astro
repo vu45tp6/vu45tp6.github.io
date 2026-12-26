@@ -2,11 +2,7 @@
 import { Image } from "astro:assets";
 import mistPhoto from "@/assets/hero-mist.jpg";
 import Icon from "@/components/ui/Icon.astro";
-import { rssConfig, subscribeConfig } from "@/config/home";
-import { siteConfig } from "@/config/site";
-
-const endpoint = siteConfig.forms.newsletter;
-const copy = endpoint ? subscribeConfig : rssConfig;
+import { rssConfig } from "@/config/home";
 ---
 
 <section id="subscribe" class="mt-28 sm:mt-36" aria-labelledby="subscribe-title">
@@ -26,39 +22,14 @@ const copy = endpoint ? subscribeConfig : rssConfig;
         id="subscribe-title"
         class="serif text-[clamp(2.5rem,1.5rem+3.8vw,5rem)] leading-[1.02] font-light tracking-[-0.025em]"
       >
-        {copy.title}
+        {rssConfig.title}
       </h2>
-      <p class="mx-auto mt-5 max-w-xl text-lead text-balance text-body">{copy.lead}</p>
+      <p class="mx-auto mt-5 max-w-xl text-lead text-balance text-body">{rssConfig.lead}</p>
 
-      {endpoint ? (
-        <form class="mx-auto mt-10 max-w-md" method="post" action={endpoint}>
-          <div class="flex items-center gap-2 rounded-full border border-line-strong bg-surface p-1.5 transition-colors focus-within:border-accent">
-            <label for="subscribe-email" class="sr-only">
-              Email address
-            </label>
-            <input
-              id="subscribe-email"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="you@example.com"
-              class="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-base outline-none placeholder:text-muted"
-            />
-            <button type="submit" class="btn btn-primary">
-              {subscribeConfig.button}
-            </button>
-          </div>
-          <p class="mt-4 min-h-6 text-sm text-muted" data-form-status role="status">
-            {subscribeConfig.note}
-          </p>
-        </form>
-      ) : (
-        <a href="/rss.xml" class="btn btn-primary mt-10">
-          <Icon name="rss" class="size-4" />
-          {copy.button}
-        </a>
-      )}
+      <a href="/rss.xml" class="btn btn-primary mt-10">
+        <Icon name="rss" class="size-4" />
+        {rssConfig.button}
+      </a>
     </div>
   </div>
 </section>

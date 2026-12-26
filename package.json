@@ -1,27 +1,10 @@
 {
-  "name": "quietpages-astro-theme",
-  "description": "A free Astro magazine theme for essays, field notes, and long-form writing, with a photo hero, a filterable archive, a search palette, and light and dark modes.",
+  "name": "johnsons-blog",
+  "description": "Johnson's Blog，使用 Quiet Pages 主題",
   "type": "module",
-  "version": "3.1.0",
-  "author": "Andrei Alba",
-  "license": "MIT",
+  "version": "1.0.0",
+  "author": "Johnson Hsieh",
   "private": true,
-  "keywords": [
-    "astro-theme",
-    "astro",
-    "blog",
-    "magazine",
-    "editorial",
-    "writing",
-    "essays",
-    "mdx",
-    "tailwindcss"
-  ],
-  "homepage": "https://quietpages.xocoweb.workers.dev/",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/xocothemes/quietpages.git"
-  },
   "engines": {
     "node": ">=22.23.4"
   },
@@ -29,10 +12,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
-    "release:check": "npm run check && npm run build && npm run format:check",
     "preview": "astro preview",
     "deploy": "node tools/deploy.mjs",
-    "astro": "astro",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

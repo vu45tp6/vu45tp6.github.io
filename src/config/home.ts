@@ -15,14 +15,6 @@ export const homeConfig = {
   },
 };
 
-export const subscribeConfig = {
-  title: "A quieter inbox.",
-  lead: "New writing and photographs, sent by email.",
-  note: "",
-  button: "Subscribe",
-};
-
-/** siteConfig.forms.newsletter 沒有填時，訂閱區塊改用 RSS。 */
 export const rssConfig = {
   title: "Follow along.",
   lead: "New writing and photographs, straight to your RSS reader.",
