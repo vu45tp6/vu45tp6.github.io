@@ -14,9 +14,12 @@ const { title, lead, crumbs } = Astro.props;
 <header>
   <div class="shell pb-14 pt-14 sm:pb-20 sm:pt-20">
     {crumbs && <Breadcrumbs items={crumbs} class="rise" />}
-    <h1 class="serif rise mt-5 max-w-4xl text-headline font-normal" style="--rise-order: 1">
-      {title}
-    </h1>
+    <div class:list={[Astro.slots.has("aside") && "flex flex-wrap items-baseline gap-x-5"]}>
+      <h1 class="serif rise mt-5 max-w-4xl text-headline font-normal" style="--rise-order: 1">
+        {title}
+      </h1>
+      <slot name="aside" />
+    </div>
     {lead && (
       <p class="rise mt-5 max-w-2xl text-lead text-body" style="--rise-order: 2">
         {lead}

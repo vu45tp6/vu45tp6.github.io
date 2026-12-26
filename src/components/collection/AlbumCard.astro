@@ -32,13 +32,14 @@ const { album } = Astro.props;
     <span>{album.format === "cd" ? "CD" : "Vinyl"}</span>
     {album.year && <span>{album.year}</span>}
   </div>
-  <h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug">{album.title}</h2>
-  <p class="mt-1 text-[0.9375rem] text-muted">{album.artist}</p>
-  {"url" in album && (
-    <p class="mt-1.5 text-xs text-muted">
-      <a href={album.url} class="text-link">
-        Data provided by Discogs
+  <h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug">
+    {"url" in album ? (
+      <a href={album.url} class="hover:text-accent">
+        {album.title}
       </a>
-    </p>
-  )}
+    ) : (
+      album.title
+    )}
+  </h2>
+  <p class="mt-1 text-[0.9375rem] text-muted">{album.artist}</p>
 </li>

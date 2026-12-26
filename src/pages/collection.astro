@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import AlbumCard from "@/components/collection/AlbumCard.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
+import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { plural } from "@/lib/posts";
 import { withBreadcrumbs } from "@/lib/schema";
@@ -32,7 +33,18 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
   description="CDs and vinyl records I own."
   structuredData={withBreadcrumbs({ "@type": "CollectionPage", name: "Collection" }, crumbs)}
 >
-  <PageHeader title="Collection" lead={shelf && `${shelf} on the shelf.`} crumbs={crumbs} />
+  <PageHeader title="Collection" lead={shelf && `${shelf} on the shelf.`} crumbs={crumbs}>
+    {discogs.length > 0 && (
+      <p slot="aside" class="rise mt-2 text-sm text-muted" style="--rise-order: 2">
+        <a
+          href={`https://www.discogs.com/user/${siteConfig.discogsUser}/collection`}
+          class="text-link"
+        >
+          Data provided by Discogs
+        </a>
+      </p>
+    )}
+  </PageHeader>
 
   <section class="shell" aria-label="Albums" data-collection>
     {cds > 0 && records > 0 && (
