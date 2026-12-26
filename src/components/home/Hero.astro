@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import heroImage from "@/assets/hero-drawing.jpg";
+import Drawing from "@/components/ui/Drawing.astro";
 import Icon from "@/components/ui/Icon.astro";
 import { homeConfig } from "@/config/home";
 import { postUrl, type Post } from "@/lib/posts";
@@ -15,18 +14,6 @@ const parts = hero.title.split(/(\*[^*]+\*)/).filter(Boolean);
 ---
 
 <section class="relative isolate -mt-(--header-h) flex min-h-[clamp(46rem,100svh,58rem)] flex-col overflow-hidden pt-(--header-h)">
-  <Image
-    src={heroImage}
-    alt="黑白照片，窗簾旁立著一張手繪的畫：戴著帽兜、留鬍子的四臂人物盤腿坐在雲下"
-    widths={[640, 960, 1280, 1920, 2600]}
-    sizes="100vw"
-    quality={72}
-    loading="eager"
-    fetchpriority="high"
-    class="hero-image absolute inset-0 -z-10 size-full object-cover"
-  />
-  <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
-
   <div class="shell flex flex-col items-center pt-14 text-center sm:pt-20 lg:pt-24 [@media(max-height:50rem)]:pt-8">
     <h1 class="serif rise max-w-5xl text-display font-light">
       {parts.map((part) =>
@@ -49,41 +36,8 @@ const parts = hero.title.split(/(\*[^*]+\*)/).filter(Boolean);
       </a>
     </div>
   </div>
+
+  <div class="shell rise relative mt-10 min-h-72 flex-1" style="--rise-order: 3">
+    <Drawing class="absolute inset-x-(--gutter) inset-y-0" />
+  </div>
 </section>
-
-<style>
-  .hero-image {
-    object-position: 50% 100%;
-  }
-
-  /* 很寬的螢幕上照片會放大，往下移一點，畫才不會碰到按鈕。 */
-  @media (min-width: 100rem) {
-    .hero-image {
-      object-position: 50% 62%;
-    }
-  }
-
-  /* 上方用底色蓋住照片，讓標題清楚；到畫的頭部之前就淡出。 */
-  .hero-shade {
-    background: linear-gradient(
-      to bottom,
-      var(--canvas) 0%,
-      color-mix(in oklab, var(--canvas) 88%, transparent) 34%,
-      color-mix(in oklab, var(--canvas) 45%, transparent) 50%,
-      transparent 64%
-    );
-  }
-
-  :global(.dark) .hero-image {
-    filter: brightness(0.8);
-  }
-
-  :global(.dark) .hero-shade {
-    background: linear-gradient(
-      to bottom,
-      var(--canvas) 0%,
-      color-mix(in oklab, var(--canvas) 80%, transparent) 34%,
-      color-mix(in oklab, var(--canvas) 10%, transparent) 64%
-    );
-  }
-</style>
