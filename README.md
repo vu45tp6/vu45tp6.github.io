@@ -53,4 +53,4 @@ thumbnailAlt: 照片的文字描述
 
 ## 舊的 Hexo 部落格
 
-完整保留在 `backup/hexo-source`（原始碼，包含矩陣計算工具和〈二次型的幾何意義〉）和 `backup/hexo-main`（建置後的網頁）。
+舊網站留在 Git 紀錄裡：原始碼是 `source` 分支的 `ac93d68`（包含矩陣計算工具和〈二次型的幾何意義〉），建置後的網頁是 `main` 分支的 `5530422`。要取回時執行 `git switch -c hexo-source ac93d68`。
