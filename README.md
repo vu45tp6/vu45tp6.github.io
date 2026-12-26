@@ -44,7 +44,7 @@ thumbnailAlt: 照片的文字描述
 
 ## 新增 CD 或黑膠
 
-1. 封面圖片放進 `src/content/collection/covers/`，用自己拍或掃描的照片，邊長 1200px 就夠。
+1. 封面圖片放進 `src/content/collection/covers/`，正方形、邊長 1000px 左右就夠。
 2. 用 Excel 打開 `src/content/collection/albums.csv`，一張專輯加一列，存檔時選「CSV UTF-8」。
 3. commit 後推上 `source`。
 
