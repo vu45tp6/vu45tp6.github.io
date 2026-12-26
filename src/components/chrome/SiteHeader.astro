@@ -22,7 +22,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       {siteConfig.name}
     </a>
 
-    <nav class="hidden md:block" aria-label="Primary">
+    <nav class="hidden lg:block" aria-label="Primary">
       <ul class="flex items-center gap-1">
         {navigation.map((item) => (
           <li>
@@ -38,7 +38,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       </ul>
     </nav>
 
-    <div class="flex items-center gap-1 md:ml-4">
+    <div class="flex items-center gap-1 lg:ml-4">
       <a href="/blog/" class="search-trigger" data-search-open aria-label="Search">
         <Icon name="search" class="size-4" />
         <span class="hidden lg:inline">Search</span>
@@ -50,7 +50,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       </a>
       <button
         type="button"
-        class="icon-btn md:hidden"
+        class="icon-btn lg:hidden"
         aria-label="Menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -62,7 +62,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     </div>
   </div>
 
-  <div id="mobile-menu" class="mobile-menu md:hidden" hidden data-menu>
+  <div id="mobile-menu" class="mobile-menu lg:hidden" hidden data-menu>
     <nav class="shell pb-8 pt-2" aria-label="Mobile">
       <ul class="divide-y divide-line border-y border-line">
         {navigation.map((item) => (
@@ -247,7 +247,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !menu.hidden) setOpen(false, true);
     });
-    window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", (event) => {
       if (event.matches) setOpen(false);
     });
   }

@@ -40,6 +40,18 @@ thumbnailAlt: 照片的文字描述
 - 新的分類或標籤先加到 `src/config/taxonomy.ts`。
 - 照片會公開，放進來之前先縮小並移除 GPS 資訊。
 
+## 新增 CD 或黑膠
+
+清單是 `src/content/collection/albums.csv`，用 Excel 打開，一張專輯一列，存檔時選「CSV UTF-8」。頁面會依演出者排序。
+
+| 欄位     | 內容                                                              |
+| -------- | ----------------------------------------------------------------- |
+| `title`  | 專輯名稱                                                          |
+| `artist` | 演出者                                                            |
+| `format` | `cd` 或 `vinyl`，兩種都有就寫兩列                                 |
+| `year`   | 年份，可以留空                                                    |
+| `cover`  | 封面檔名，圖片放在 `src/content/collection/covers/`，留空顯示文字 |
+
 ## 設定
 
 | 內容                                | 檔案                    |
