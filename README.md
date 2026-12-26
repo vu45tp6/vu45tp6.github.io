@@ -15,7 +15,7 @@ npm run dev      # 預覽，打開終端機顯示的網址
 npm run deploy   # 先 commit，再執行；會檢查、建置並發布
 ```
 
-第一次使用新版時，請重新 clone 到新資料夾。舊的 Hexo 資料夾裡有 Git 忽略的 `public/`，直接切換過來會混進新網站。
+換電腦或第一次使用時，先執行 `npm ci`。平常改之前先 `git pull`，改完在本機看過，再 commit 和發布。
 
 ## 新增文章或專場
 
