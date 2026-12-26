@@ -3,7 +3,7 @@
 <https://vu45tp6.github.io>，用 [Astro](https://astro.build) 和 [Quiet Pages](https://github.com/xocothemes/quietpages) 主題（MIT 授權，見 `LICENSE`）製作。
 
 - `source` 分支：網站原始碼，平常改這裡。
-- `main` 分支：建置後的網頁，由 `npm run deploy` 產生，不要手動修改。
+- `main` 分支：建置後的網頁，由 GitHub Actions 產生，不要手動修改。
 
 ## 預覽和發布
 
@@ -12,8 +12,10 @@
 ```sh
 npm ci
 npm run dev      # 預覽，打開終端機顯示的網址
-npm run deploy   # 先 commit，再執行；會檢查、建置並發布
+npm run deploy   # 先 commit，再執行；會檢查並推上 GitHub
 ```
+
+推上 `source` 後，GitHub Actions 的 Publish 會建置並發布，不執行 `npm run deploy`、直接 push 也可以。
 
 換電腦或第一次使用時，先執行 `npm ci`。平常改之前先 `git pull`，改完在本機看過，再 commit 和發布。
 
@@ -39,6 +41,22 @@ thumbnailAlt: 照片的文字描述
 - `featured: true`：首頁主打文章。
 - 新的分類或標籤先加到 `src/config/taxonomy.ts`。
 - 照片會公開，放進來之前先縮小並移除 GPS 資訊。
+
+## 新增 CD 或黑膠
+
+1. 封面圖片放進 `src/content/collection/covers/`，正方形、邊長 1000px 左右就夠。
+2. 用 Excel 打開 `src/content/collection/albums.csv`，一張專輯加一列，存檔時選「CSV UTF-8」。
+3. commit 後推上 `source`。
+
+頁面會依演出者排序。
+
+| 欄位     | 內容                                                              |
+| -------- | ----------------------------------------------------------------- |
+| `title`  | 專輯名稱                                                          |
+| `artist` | 演出者                                                            |
+| `format` | `cd` 或 `vinyl`，兩種都有就寫兩列                                 |
+| `year`   | 年份，可以留空                                                    |
+| `cover`  | 封面檔名，圖片放在 `src/content/collection/covers/`，留空顯示文字 |
 
 ## 設定
 

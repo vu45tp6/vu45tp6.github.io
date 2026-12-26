@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import AlbumCard from "@/components/collection/AlbumCard.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { plural } from "@/lib/posts";
+import { withBreadcrumbs } from "@/lib/schema";
+
+const albums = (await getCollection("albums")).map((entry) => entry.data);
+const sorted = [...albums].sort(
+  (a, b) =>
+    a.artist.localeCompare(b.artist, "zh-TW") ||
+    (a.year ?? 0) - (b.year ?? 0) ||
+    a.title.localeCompare(b.title, "zh-TW"),
+);
+const cds = albums.filter((album) => album.format === "cd").length;
+const records = albums.length - cds;
+const shelf = [cds > 0 && plural(cds, "CD"), records > 0 && plural(records, "vinyl record")]
+  .filter(Boolean)
+  .join(" and ");
+const filters = [
+  { value: "", label: "All", count: albums.length },
+  { value: "cd", label: "CD", count: cds },
+  { value: "vinyl", label: "Vinyl/黑膠", count: records },
+];
+const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
+---
+
+<BaseLayout
+  title="Collection"
+  description="CDs and vinyl records I own."
+  structuredData={withBreadcrumbs({ "@type": "CollectionPage", name: "Collection" }, crumbs)}
+>
+  <PageHeader title="Collection" lead={shelf && `${shelf} on the shelf.`} crumbs={crumbs} />
+
+  <section class="shell" aria-label="Albums" data-collection>
+    {cds > 0 && records > 0 && (
+      <div class="segmented mb-10" role="group" aria-label="Filter by format" data-needs-js>
+        {filters.map(({ value, label, count }) => (
+          <button type="button" aria-pressed={value === "" ? "true" : "false"} data-filter={value}>
+            {label} <span class="tabular-nums opacity-60">{count}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4">
+      {sorted.map((album) => (
+        <AlbumCard album={album} />
+      ))}
+    </ul>
+    <p class="sr-only" aria-live="polite" data-collection-status></p>
+  </section>
+</BaseLayout>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-collection]");
+  if (section) {
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const cards = [...section.querySelectorAll<HTMLElement>("[data-album]")];
+    const status = section.querySelector<HTMLElement>("[data-collection-status]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter ?? "";
+        cards.forEach((card) => {
+          card.hidden = Boolean(filter) && card.dataset.format !== filter;
+        });
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        const shown = cards.filter((card) => !card.hidden).length;
+        if (status) status.textContent = `${shown} ${shown === 1 ? "album" : "albums"} shown`;
+      });
+    });
+  }
+</script>

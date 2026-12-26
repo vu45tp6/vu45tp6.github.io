@@ -51,12 +51,14 @@ export const siteConfig = {
 export const navigation: NavLink[] = [
   { label: "Writing", href: "/blog/" },
   { label: "Sections", href: "/categories/" },
+  { label: "Collection", href: "/collection/" },
   { label: "Contributors", href: "/authors/" },
   { label: "About", href: "/about/" },
 ];
 
 export const footerLinks: NavLink[] = [
   { label: "Archive", href: "/blog/" },
+  { label: "Collection", href: "/collection/" },
   { label: "Contributors", href: "/authors/" },
   { label: "Tags", href: "/tags/" },
   { label: "About", href: "/about/" },
