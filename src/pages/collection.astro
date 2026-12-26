@@ -6,7 +6,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { plural } from "@/lib/posts";
 import { withBreadcrumbs } from "@/lib/schema";
 
-const albums = (await getCollection("albums")).map((entry) => entry.data);
+const discogs = await getCollection("discogs");
+const albums = [...discogs, ...(await getCollection("albums"))].map((entry) => entry.data);
 const sorted = [...albums].sort(
   (a, b) =>
     a.artist.localeCompare(b.artist, "zh-TW") ||
@@ -15,6 +16,9 @@ const sorted = [...albums].sort(
 );
 const cds = albums.filter((album) => album.format === "cd").length;
 const records = albums.length - cds;
+const shelf = [cds > 0 && plural(cds, "CD"), records > 0 && plural(records, "vinyl record")]
+  .filter(Boolean)
+  .join(" and ");
 const filters = [
   { value: "", label: "All", count: albums.length },
   { value: "cd", label: "CD", count: cds },
@@ -30,7 +34,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
 >
   <PageHeader
     title="Collection"
-    lead={`${plural(cds, "CD")} and ${plural(records, "vinyl record")} on the shelf.`}
+    lead={shelf && `${shelf} on the shelf.`}
     crumbs={crumbs}
   />
 
@@ -49,6 +53,12 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
         <AlbumCard album={album} />
       ))}
     </ul>
+    {discogs.length > 0 && (
+      <p class="mt-16 text-sm text-muted">
+        This site uses Discogs&rsquo; API but is not affiliated with, sponsored or endorsed by
+        Discogs.
+      </p>
+    )}
     <p class="sr-only" aria-live="polite" data-collection-status></p>
   </section>
 </BaseLayout>

@@ -28,6 +28,9 @@ export const siteConfig = {
   /** 聯絡表單送到這個 Formspree 網址。 */
   contactForm: "https://formspree.io/f/xljnawvv",
 
+  /** 收藏頁讀取這個 Discogs 帳號的公開收藏。 */
+  discogsUser: "JohnsonHsieh",
+
   /** 文章下方的 giscus 留言，存在 GitHub Discussions。`repo` 留空就不顯示。 */
   comments: {
     repo: "vu45tp6/vu45tp6.github.io",
