@@ -1,1 +1,0 @@
-The 16 fixed cases were previously evaluated with MATLAB built-in rank, svd, eig, det and trace. check-reference.cjs compares the JavaScript results with these stored outputs and does not launch MATLAB.

@@ -1,5 +1,0 @@
----
-title: about
-layout: about
-date: 2025-08-08 00:39:35
----

@@ -1,34 +1,58 @@
 # Johnson's Blog
 
-Hexo source lives on the `source` branch. The `main` branch contains generated GitHub Pages output. Use Node 22.18 or later within Node 22 and `npm ci`.
+<https://vu45tp6.github.io>，用 [Astro](https://astro.build) 和 [Quiet Pages](https://github.com/xocothemes/quietpages) 主題（MIT 授權，見 `LICENSE`）製作。
 
-## Preview and verify
+- `source` 分支：網站原始碼，平常改這裡。
+- `main` 分支：建置後的網頁，由 `npm run deploy` 產生，不要手動修改。
+
+## 預覽和發布
+
+需要 Node 22.23.4 以上。
 
 ```sh
 npm ci
-npm run clean
-npm run server
-# Open http://localhost:4000/about/
-npm run test:matrix
-npm run build
+npm run dev      # 預覽，打開終端機顯示的網址
+npm run deploy   # 先 commit，再執行；會檢查、建置並發布
 ```
 
-`npm run build` cleans stale output and generates the site. The standard Hexo extension `scripts/site.js` verifies every local HTML link, the search index and the article publication list. Article dates are explicit and use Asia/Taipei; builds do not derive dates from checkout modification times. `npm run test:site` checks the publication guards, and `npm run test:browser` checks the generated desktop/mobile site (install Playwright Chromium first, or use local Chrome).
+第一次使用新版時，請重新 clone 到新資料夾。舊的 Hexo 資料夾裡有 Git 忽略的 `public/`，直接切換過來會混進新網站。
 
-## Drafts and publication
+## 新增文章或專場
 
-Keep unpublished writing in `source/_drafts/`. This directory, local backups and private files are ignored by Git. Draft rendering is rejected by the site hook. Only posts listed in `_config.yml` under `publication.posts` can be built; unexpected files under `_posts` stop the build. Intentionally publishing a new article requires moving that file to `_posts` and adding its exact source, title and route to that reviewed configuration.
+在 `src/content/blog/` 新增一個資料夾，資料夾名稱就是網址，裡面放 `index.mdx` 和照片。最簡單的方法是複製一個現有的資料夾來改，專場可以參考 `shing02-hexalogy`。
 
-Before publication, commit the reviewed source changes. Run:
-
-```sh
-npm run deploy
+```yaml
+title: 官方名稱
+venue:
+  name: 場地名稱
+  url: 場地官網，沒有就用 Google 地圖
+date: 2026-06-26
+category: live-shows # live-shows、photography 或 skateboarding
+tags: []
+author: johnson-hsieh
+thumbnail: ./cover.jpg
+thumbnailAlt: 照片的文字描述
 ```
 
-This runs the matrix checks, publication guards, a clean build and browser checks, pushes the source branch, waits for that exact source commit to pass CI, then replaces the generated files on `main` using Hexo's usual `.deploy_git` directory. Pushes are fast-forward only. GitHub Pages builds `main` as before. Use `npm run deploy` as the only publication command; the old staging helpers and `hexo deploy` adapter are retired.
+- `draft: true`：先不公開。
+- `sectionCover: false`：不當作分類的封面。
+- `featured: true`：首頁主打文章。
+- 新的分類或標籤先加到 `src/config/taxonomy.ts`。
+- 照片會公開，放進來之前先縮小並移除 GPS 資訊。
 
-The source workflow runs the same checks and saves the verified static output as a CI artifact. It does not publish on a routine source edit. Each release commit records the exact source commit and framework versions in its message. To roll back, revert the release commit on `main`; never rewrite release history.
+## 設定
 
-## Images
+| 內容                                | 檔案                    |
+| ----------------------------------- | ----------------------- |
+| 網站名稱、社群連結、Formspree、留言 | `src/config/site.ts`    |
+| 首頁文字                            | `src/config/home.ts`    |
+| 個人資訊                            | `src/config/authors.ts` |
+| 舊網址轉址                          | `astro.config.mjs`      |
 
-Original images remain in `source/img/`. The image hook compresses only generated output, retains existing URLs and caches transforms locally. No original photo is overwritten.
+文章下方的留言使用 [giscus](https://giscus.app)，存在這個 repo 的 Discussions。`commentsTerm` 讓搬過來的文章接回舊網址的留言，不要改動。資料夾改名後，那篇文章的留言會從頭開始。
+
+其他主題設定見 `CUSTOMIZATION.md`。
+
+## 舊的 Hexo 部落格
+
+完整保留在 `backup/hexo-source`（原始碼，包含矩陣計算工具和〈二次型的幾何意義〉）和 `backup/hexo-main`（建置後的網頁）。

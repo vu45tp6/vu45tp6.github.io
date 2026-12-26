@@ -1,0 +1,73 @@
+---
+import { siteConfig } from "@/config/site";
+
+interface Props {
+  /** 留言串的識別名稱。改了就會變成新的留言串，看不到舊留言。 */
+  term: string;
+}
+
+const { term } = Astro.props;
+const { repo, repoId, category, categoryId } = siteConfig.comments;
+---
+
+{repo && (
+  <section class="mt-16 border-t border-line pt-10" aria-labelledby="comments-title">
+    <h2 id="comments-title" class="serif text-2xl font-normal">
+      Comments
+    </h2>
+    <div
+      class="giscus mt-6 min-h-40"
+      data-comments
+      data-repo={repo}
+      data-repo-id={repoId}
+      data-category={category}
+      data-category-id={categoryId}
+      data-term={term}
+      data-lang={siteConfig.language}
+    />
+    <noscript>
+      <p class="mt-4 text-muted">Comments need JavaScript.</p>
+    </noscript>
+  </section>
+)}
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-comments]");
+  if (box) {
+    const root = document.documentElement;
+    const theme = () => (root.classList.contains("dark") ? "dark" : "light");
+    const { repo, repoId, category, categoryId, term, lang } = box.dataset;
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    const options = {
+      repo,
+      repoId,
+      category,
+      categoryId,
+      term,
+      lang,
+      mapping: "specific",
+      strict: "1",
+      reactionsEnabled: "1",
+      emitMetadata: "0",
+      inputPosition: "top",
+      loading: "lazy",
+      theme: theme(),
+    };
+    Object.assign(script.dataset, options);
+    box.append(script);
+
+    // 切換深淺色時，留言區跟著換。
+    new MutationObserver(() => {
+      box
+        .querySelector<HTMLIFrameElement>("iframe.giscus-frame")
+        ?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: theme() } } },
+          "https://giscus.app",
+        );
+    }).observe(root, { attributeFilter: ["class"] });
+  }
+</script>
