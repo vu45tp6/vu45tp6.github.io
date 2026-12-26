@@ -29,6 +29,16 @@ This runs the matrix checks, publication guards, a clean build and browser check
 
 The source workflow runs the same checks and saves the verified static output as a CI artifact. It does not publish on a routine source edit. Each release commit records the exact source commit and framework versions in its message. To roll back, revert the release commit on `main`; never rewrite release history.
 
+## Withdrawn pages
+
+The matrix tool and the article 「二次型的幾何意義」 are currently withdrawn. The tool's source, the article's scripts, styles and images stay in the repository but are listed under `exclude` in `_config.yml`, so they are not published.
+
+- To bring back both, revert the commit that withdrew them.
+- To bring back only the tool, remove `matrix/index.html`, `js/matrix/**` and `css/matrix-lab.css` from `exclude` and uncomment the menu entry in `_config.fluid.yml`.
+- To bring back the article, restore `source/_posts/mathematics/quadratic-form.md` from Git history, add it to `publication.posts` again, and remove `js/matrix/**` and the article's files from `exclude`. The article links to the tool, so edit its last section if the tool stays withdrawn.
+
+The browser check detects whether the tool is published.
+
 ## Images
 
 Original images remain in `source/img/`. The image hook compresses only generated output, retains existing URLs and caches transforms locally. No original photo is overwritten.

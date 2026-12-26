@@ -93,6 +93,13 @@ pagination_dir: page
 ## include:/exclude: options only apply to the 'source/' folder
 include:
 exclude:
+  # Withdrawn matrix tool and quadratic-form article. See "Withdrawn pages" in README.md.
+  - matrix/index.html
+  - js/matrix/**
+  - js/quadratic-article.js
+  - css/matrix-lab.css
+  - css/quadratic-article.css
+  - img/mathematics/**
 ignore:
 
 # Extensions
@@ -120,9 +127,6 @@ publication:
     - source: _posts/sk8/SLUGGISH.md
       route: 2026/07/12/sk8/SLUGGISH/
       title: 慢慢滑，比較快：SLUGGISH
-    - source: _posts/mathematics/quadratic-form.md
-      route: 2026/12/04/mathematics/quadratic-form/
-      title: 二次型的幾何意義
 
 # MathJax Configuration
 mathjax:

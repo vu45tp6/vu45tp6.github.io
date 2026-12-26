@@ -5,6 +5,8 @@ const E=require('../../source/js/matrix/engine.js');
 // One portable browser check for the published pages and the matrix tool.
 const output=path.resolve(__dirname,'../../.artifacts/browser');fs.mkdirSync(output,{recursive:true});
 const directory=path.resolve(__dirname,'../../public');
+// The tool page can be withdrawn through `exclude` in _config.yml.
+const toolPublished=fs.existsSync(path.join(directory,'matrix/index.html'));
 const server=http.createServer((request,response)=>{
  try{
   let file=path.resolve(directory,'.'+decodeURIComponent(new URL(request.url,'http://localhost').pathname));
@@ -27,6 +29,16 @@ const server=http.createServer((request,response)=>{
   await context.addInitScript(()=>{const NativeWorker=window.Worker;window.__workers=[];window.Worker=class extends NativeWorker{constructor(url,...args){super(url,...args);this.__url=String(url);this.__plots=0;window.__workers.push(this);}postMessage(...args){if(args[0].action==='plot')this.__plots++;return super.postMessage(...args);}};});
   await page.goto(base+'/about/',{waitUntil:'networkidle'});assert(await page.locator('#banner').isVisible());
   assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'data:,');
+  if(!toolPublished){
+   for(const route of ['/','/about/','/archives/','/categories/','/tags/']){await page.goto(base+route,{waitUntil:'networkidle'});assert.equal(await page.locator('a[href*="/matrix/"]').count(),0,'Link to the withdrawn tool on '+route);}
+   assert.equal((await context.request.get(base+'/matrix/')).status(),404);
+   await page.setViewportSize({width:390,height:844});await page.goto(base+'/about/',{waitUntil:'networkidle'});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await page.locator('#navbar-toggler-btn').click();await page.locator('#mobile-grid-menu a[href="/about/"]').waitFor({state:'visible'});
+   assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
+   console.log(JSON.stringify({base,about:'PASS',toolWithdrawn:'PASS',mobile:'PASS',errors,failures}));
+   return;
+  }
   await page.locator('#navbar a[href="/matrix/"]').click();
   const ready=async()=>{await page.waitForFunction(()=>document.getElementById('matrix-lab')?.getAttribute('aria-busy')==='false');assert(await page.locator('#ml-error').isHidden(),await page.locator('#ml-error').textContent());};await ready();
   assert.equal(await page.locator('#matrix-lab').getAttribute('data-execution'),'worker');
