@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 
 interface Props {
-  album: CollectionEntry<"albums" | "discogs">["data"];
+  album: CollectionEntry<"albums">["data"];
 }
 
 const { album } = Astro.props;
@@ -11,9 +11,7 @@ const { album } = Astro.props;
 
 <li data-album data-format={album.format}>
   <div class="media aspect-square">
-    {typeof album.cover === "string" ? (
-      <img src={album.cover} alt="" loading="lazy" decoding="async" />
-    ) : album.cover ? (
+    {album.cover ? (
       <Image
         src={album.cover}
         alt=""
@@ -32,14 +30,6 @@ const { album } = Astro.props;
     <span>{album.format === "cd" ? "CD" : "Vinyl"}</span>
     {album.year && <span>{album.year}</span>}
   </div>
-  <h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug">
-    {"url" in album ? (
-      <a href={album.url} class="hover:text-accent">
-        {album.title}
-      </a>
-    ) : (
-      album.title
-    )}
-  </h2>
+  <h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug">{album.title}</h2>
   <p class="mt-1 text-[0.9375rem] text-muted">{album.artist}</p>
 </li>

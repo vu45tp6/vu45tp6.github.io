@@ -12,8 +12,10 @@
 ```sh
 npm ci
 npm run dev      # 預覽，打開終端機顯示的網址
-npm run deploy   # 先 commit，再執行；會檢查並推上 GitHub，再由 Actions 發布
+npm run deploy   # 先 commit，再執行；會檢查並推上 GitHub
 ```
+
+推上 `source` 後，GitHub Actions 的 Publish 會建置並發布，不執行 `npm run deploy`、直接 push 也可以。
 
 換電腦或第一次使用時，先執行 `npm ci`。平常改之前先 `git pull`，改完在本機看過，再 commit 和發布。
 
@@ -42,12 +44,11 @@ thumbnailAlt: 照片的文字描述
 
 ## 新增 CD 或黑膠
 
-加到 [Discogs 的收藏](https://www.discogs.com/user/JohnsonHsieh/collection)就好，網站每 3 小時更新一次。想馬上更新，到 GitHub 的 Actions 分頁執行 Publish。
+1. 封面圖片放進 `src/content/collection/covers/`，用自己拍或掃描的照片，邊長 1200px 就夠。
+2. 用 Excel 打開 `src/content/collection/albums.csv`，一張專輯加一列，存檔時選「CSV UTF-8」。
+3. commit 後推上 `source`。
 
-- 讀取收藏需要 Discogs 的 token，存在 repo 的 Actions secret `DISCOGS_TOKEN`。本機沒有 token 也能預覽，只是看不到 Discogs 上的唱片。
-- 封面和資料的標示、更新頻率依照 [Discogs API 條款](https://support.discogs.com/hc/en-us/articles/360009334593)，不要拿掉。
-
-Discogs 上找不到的唱片，寫在 `src/content/collection/albums.csv`。用 Excel 打開，一張專輯一列，存檔時選「CSV UTF-8」。
+頁面會依演出者排序。
 
 | 欄位     | 內容                                                              |
 | -------- | ----------------------------------------------------------------- |

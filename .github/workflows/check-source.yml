@@ -21,5 +21,3 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-        env:
-          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}

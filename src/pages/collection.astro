@@ -2,13 +2,11 @@
 import { getCollection } from "astro:content";
 import AlbumCard from "@/components/collection/AlbumCard.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
-import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { plural } from "@/lib/posts";
 import { withBreadcrumbs } from "@/lib/schema";
 
-const discogs = await getCollection("discogs");
-const albums = [...discogs, ...(await getCollection("albums"))].map((entry) => entry.data);
+const albums = (await getCollection("albums")).map((entry) => entry.data);
 const sorted = [...albums].sort(
   (a, b) =>
     a.artist.localeCompare(b.artist, "zh-TW") ||
@@ -33,18 +31,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
   description="CDs and vinyl records I own."
   structuredData={withBreadcrumbs({ "@type": "CollectionPage", name: "Collection" }, crumbs)}
 >
-  <PageHeader title="Collection" lead={shelf && `${shelf} on the shelf.`} crumbs={crumbs}>
-    {discogs.length > 0 && (
-      <p slot="aside" class="rise mt-2 text-sm text-muted" style="--rise-order: 2">
-        <a
-          href={`https://www.discogs.com/user/${siteConfig.discogsUser}/collection`}
-          class="text-link"
-        >
-          Data provided by Discogs
-        </a>
-      </p>
-    )}
-  </PageHeader>
+  <PageHeader title="Collection" lead={shelf && `${shelf} on the shelf.`} crumbs={crumbs} />
 
   <section class="shell" aria-label="Albums" data-collection>
     {cds > 0 && records > 0 && (
@@ -61,12 +48,6 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
         <AlbumCard album={album} />
       ))}
     </ul>
-    {discogs.length > 0 && (
-      <p class="mt-16 text-sm text-muted">
-        This site uses Discogs&rsquo; API but is not affiliated with, sponsored or endorsed by
-        Discogs.
-      </p>
-    )}
     <p class="sr-only" aria-live="polite" data-collection-status></p>
   </section>
 </BaseLayout>

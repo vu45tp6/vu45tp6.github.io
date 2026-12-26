@@ -3,9 +3,7 @@ import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { parse } from "csv-parse/sync";
 import { authors } from "./config/authors";
-import { siteConfig } from "./config/site";
 import { categories, tags } from "./config/taxonomy";
-import { discogsLoader } from "./lib/discogs";
 
 const slugs = <T extends { slug: string }>(list: readonly T[]) =>
   list.map((item) => item.slug) as [T["slug"], ...T["slug"][]];
@@ -39,20 +37,7 @@ const blog = defineCollection({
     }),
 });
 
-const albumFields = {
-  title: z.string().min(1),
-  artist: z.string().min(1),
-  format: z.enum(["cd", "vinyl"]),
-  year: z.coerce.number().int().optional(),
-};
-
-/** Discogs 上的收藏。封面直接用 Discogs 的網址，條款不允許另存。 */
-const discogs = defineCollection({
-  loader: discogsLoader(siteConfig.discogsUser),
-  schema: z.object({ ...albumFields, cover: z.url().optional(), url: z.url() }),
-});
-
-/** Discogs 上找不到的唱片，可以用 Excel 編輯。空白的欄位當作沒填。 */
+/** 收藏頁的清單，可以用 Excel 編輯。空白的欄位當作沒填。 */
 const albums = defineCollection({
   loader: file("src/content/collection/albums.csv", {
     parser: (text) =>
@@ -71,7 +56,14 @@ const albums = defineCollection({
         cover: row.cover ? `./covers/${row.cover}` : undefined,
       })),
   }),
-  schema: ({ image }) => z.object({ ...albumFields, cover: image().optional() }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      artist: z.string().min(1),
+      format: z.enum(["cd", "vinyl"]),
+      year: z.coerce.number().int().optional(),
+      cover: image().optional(),
+    }),
 });
 
-export const collections = { blog, albums, discogs };
+export const collections = { blog, albums };

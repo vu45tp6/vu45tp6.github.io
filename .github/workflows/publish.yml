@@ -3,9 +3,6 @@ name: Publish
 on:
   push:
     branches: [source]
-  # Discogs 的條款規定資料不能舊超過 6 小時。每 3 小時更新，漏掉一次也還在期限內。
-  schedule:
-    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,10 +29,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build
-        env:
-          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: |
-          test -n "$DISCOGS_TOKEN" || { echo "::error::還沒設定 DISCOGS_TOKEN secret"; exit 1; }
           npm run build
           test -f dist/index.html && test -f dist/.nojekyll
       - name: Push the built site to main
