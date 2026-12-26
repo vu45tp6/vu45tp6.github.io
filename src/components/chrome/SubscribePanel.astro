@@ -1,14 +1,14 @@
 ---
 import { Image } from "astro:assets";
-import mistPhoto from "@/assets/hero-mist.jpg";
+import drawing from "@/assets/hero-drawing.jpg";
 import Icon from "@/components/ui/Icon.astro";
 import { rssConfig } from "@/config/home";
 ---
 
 <section id="subscribe" class="mt-28 sm:mt-36" aria-labelledby="subscribe-title">
-  <div class="ridge relative" aria-hidden="true">
+  <div class="ridge relative overflow-hidden" aria-hidden="true">
     <Image
-      src={mistPhoto}
+      src={drawing}
       alt=""
       widths={[640, 960, 1280, 1920, 2600]}
       sizes="100vw"
@@ -35,13 +35,20 @@ import { rssConfig } from "@/config/home";
 </section>
 
 <style>
-  /* Scoped to the tree line, so it stays in frame at any width. */
+  /* 照片對齊底部，畫在任何寬度都看得到。 */
   .ridge {
     height: clamp(17rem, 36vw, 44rem);
   }
 
   .ridge-image {
-    object-position: 50% 58%;
+    object-position: 50% 100%;
+  }
+
+  @media (max-width: 40rem) {
+    .ridge-image {
+      transform: scale(1.5);
+      transform-origin: 50% 100%;
+    }
   }
 
   .ridge::after {
@@ -50,16 +57,16 @@ import { rssConfig } from "@/config/home";
     inset: 0;
     background:
       linear-gradient(to bottom, var(--canvas), transparent 45%),
-      linear-gradient(to top, var(--night), transparent 45%);
+      linear-gradient(to top, var(--night), transparent 35%);
   }
 
   :global(.dark) .ridge-image {
-    filter: brightness(0.5);
+    filter: brightness(0.8);
   }
 
   :global(.dark) .ridge::after {
     background:
-      linear-gradient(to bottom, var(--canvas) 5%, transparent 85%),
-      linear-gradient(to top, var(--night), transparent 45%);
+      linear-gradient(to bottom, var(--canvas), transparent 45%),
+      linear-gradient(to top, var(--night), transparent 35%);
   }
 </style>
