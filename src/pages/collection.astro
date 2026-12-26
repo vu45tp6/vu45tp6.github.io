@@ -32,11 +32,7 @@ const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
   description="CDs and vinyl records I own."
   structuredData={withBreadcrumbs({ "@type": "CollectionPage", name: "Collection" }, crumbs)}
 >
-  <PageHeader
-    title="Collection"
-    lead={shelf && `${shelf} on the shelf.`}
-    crumbs={crumbs}
-  />
+  <PageHeader title="Collection" lead={shelf && `${shelf} on the shelf.`} crumbs={crumbs} />
 
   <section class="shell" aria-label="Albums" data-collection>
     {cds > 0 && records > 0 && (
