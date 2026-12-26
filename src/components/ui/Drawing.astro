@@ -2,7 +2,7 @@
 import drawing from "@/assets/drawing.webp";
 
 /* 手繪線稿。圖檔只有透明度，線條顏色跟著 `currentColor`，所以深淺色模式都能融進底色。
-   超出外層高度的部分會被裁掉，邊緣和底部淡出。 */
+   `--drawing-height` 決定大小，整張畫都會顯示，只有邊緣淡出。 */
 interface Props {
   class?: string;
 }
@@ -10,22 +10,19 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div class:list={["drawing", className]} aria-hidden="true">
+<div class={className} aria-hidden="true">
   <div class="drawing-lines" style={`--drawing: url("${drawing.src}")`}></div>
 </div>
 
 <style>
-  .drawing {
-    overflow: hidden;
-    mask-image: linear-gradient(to top, transparent, #000 45%);
-  }
-
   .drawing-lines {
-    width: min(100%, 31rem);
+    width: min(100%, var(--drawing-height, 34rem) * 1400 / 2300);
     aspect-ratio: 1400 / 2300;
     margin-inline: auto;
     background: currentColor;
-    mask-image: var(--drawing), linear-gradient(to right, transparent, #000 14% 86%, transparent);
+    mask-image:
+      var(--drawing), linear-gradient(to right, transparent, #000 12% 88%, transparent),
+      linear-gradient(to top, transparent, #000 10%);
     mask-size: 100% 100%;
     mask-composite: intersect;
   }
