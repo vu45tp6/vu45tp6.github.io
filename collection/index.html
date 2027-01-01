@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Collection | Johnson&#39;s Blog</title><meta name="description" content="CDs, vinyl records and skateboard decks I own."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#eae7e1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#23272a" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v7.5.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://vu45tp6.github.io/collection/"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Johnson's Blog" href="/rss.xml"><link rel="preload" href="/fonts/newsreader/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><meta property="og:locale" content="zh_TW"><meta property="og:type" content="website"><meta property="og:site_name" content="Johnson's Blog"><meta property="og:title" content="Collection | Johnson's Blog"><meta property="og:description" content="CDs, vinyl records and skateboard decks I own."><meta property="og:url" content="https://vu45tp6.github.io/collection/"><meta property="og:image" content="https://vu45tp6.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Collection | Johnson's Blog"><meta name="twitter:description" content="CDs, vinyl records and skateboard decks I own."><meta name="twitter:image" content="https://vu45tp6.github.io/og-image.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Collection"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vu45tp6.github.io/"},{"@type":"ListItem","position":2,"name":"Collection"}]}]}</script><script>
+      (() => {
+        const storageKey = "blog-theme";
+        const root = document.documentElement;
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+        let stored = null;
+
+        const read = () => {
+          try {
+            stored = localStorage.getItem(storageKey);
+          } catch {}
+        };
+
+        const apply = (isDark) => {
+          root.classList.toggle("dark", isDark);
+          document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+            meta.setAttribute("content", isDark ? "#23272a" : "#eae7e1");
+          });
+          document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+            button.setAttribute("aria-pressed", String(isDark));
+          });
+        };
+
+        const sync = () => {
+          read();
+          apply(stored ? stored === "dark" : systemDark.matches);
+        };
+
+        sync();
+
+        // 按上一頁回來的頁面和其他分頁，也換成最後選的模式。
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) sync();
+        });
+        window.addEventListener("storage", (event) => {
+          if (event.key === storageKey || event.key === null) sync();
+        });
+
+        systemDark.addEventListener("change", (event) => {
+          if (!stored) apply(event.matches);
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+          apply(root.classList.contains("dark"));
+          document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+            button.addEventListener("click", () => {
+              const isDark = !root.classList.contains("dark");
+              stored = isDark ? "dark" : "light";
+              try {
+                localStorage.setItem(storageKey, stored);
+              } catch {}
+              apply(isDark);
+            });
+          });
+        });
+      })();
+    </script><noscript><style>
+        [data-needs-js] {
+          display: none !important;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/BaseLayout.1qRhzLGq.css"></head><body class="flex min-h-screen flex-col"><a class="skip-link" href="#content">Skip to content</a><header class="site-header" data-site-header data-astro-cid-kbzixps5><div class="shell flex h-(--header-h) items-center gap-4" data-astro-cid-kbzixps5><a href="/" class="serif mr-auto whitespace-nowrap rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]" data-astro-cid-kbzixps5>Johnson&#39;s Blog</a><nav class="hidden lg:block" aria-label="Primary" data-astro-cid-kbzixps5><ul class="flex items-center gap-1" data-astro-cid-kbzixps5><li data-astro-cid-kbzixps5><a href="/blog/" class="nav-link" data-astro-cid-kbzixps5>Writing</a></li><li data-astro-cid-kbzixps5><a href="/categories/" class="nav-link" data-astro-cid-kbzixps5>Sections</a></li><li data-astro-cid-kbzixps5><a href="/collection/" class="nav-link" aria-current="page" data-astro-cid-kbzixps5>Collection</a></li><li data-astro-cid-kbzixps5><a href="/authors/" class="nav-link" data-astro-cid-kbzixps5>Contributors</a></li><li data-astro-cid-kbzixps5><a href="/about/" class="nav-link" data-astro-cid-kbzixps5>About</a></li></ul></nav><div class="flex items-center gap-1 lg:ml-4" data-astro-cid-kbzixps5><a href="/blog/" class="search-trigger" data-search-open aria-label="Search" data-astro-cid-kbzixps5><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-4" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</span><span class="hidden lg:inline" data-astro-cid-kbzixps5>Search</span><kbd data-needs-js data-astro-cid-kbzixps5>/</kbd></a><button type="button" class="icon-btn" aria-label="Dark mode" aria-pressed="false" data-theme-toggle data-needs-js><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.125rem] dark:hidden" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full hidden size-[1.125rem] dark:inline-grid" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span></button><a href="#subscribe" class="btn btn-primary btn-sm ml-2 hidden sm:inline-flex" data-astro-cid-kbzixps5>Subscribe</a><button type="button" class="icon-btn lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle data-astro-cid-kbzixps5><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full menu-icon-open size-5" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
+</span><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full menu-icon-close hidden size-5" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span></button></div></div><div id="mobile-menu" class="mobile-menu lg:hidden" hidden data-menu data-astro-cid-kbzixps5><nav class="shell pb-8 pt-2" aria-label="Mobile" data-astro-cid-kbzixps5><ul class="divide-y divide-line border-y border-line" data-astro-cid-kbzixps5><li data-astro-cid-kbzixps5><a href="/blog/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>Writing<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li><li data-astro-cid-kbzixps5><a href="/categories/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>Sections<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li><li data-astro-cid-kbzixps5><a href="/collection/" class="serif flex items-center justify-between py-4 text-2xl" aria-current="page" data-astro-cid-kbzixps5>Collection<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li><li data-astro-cid-kbzixps5><a href="/authors/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>Contributors<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li><li data-astro-cid-kbzixps5><a href="/about/" class="serif flex items-center justify-between py-4 text-2xl" data-astro-cid-kbzixps5>About<span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 text-muted" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</span></a></li></ul><a href="#subscribe" class="btn btn-primary mt-6 w-full" data-menu-close data-astro-cid-kbzixps5>Subscribe</a></nav></div></header><script type="module">var e=document.querySelector(`[data-site-header]`),t=document.querySelector(`[data-menu-toggle]`),n=document.querySelector(`[data-menu]`),r=window.scrollY,i=()=>{if(!e)return;let t=Math.max(0,window.scrollY),n=e.hasAttribute(`data-open`),i=t>e.offsetHeight;!n&&i&&t>r+2?e.setAttribute(`data-hidden`,``):(t<r-2||!i||n)&&e.removeAttribute(`data-hidden`),r=t,e.toggleAttribute(`data-scrolled`,t>8)};if(i(),window.addEventListener(`scroll`,i,{passive:!0}),e?.addEventListener(`focusin`,()=>e.removeAttribute(`data-hidden`)),e&&t&&n){let r=(r,a=!1)=>{n.hidden=!r,t.setAttribute(`aria-expanded`,String(r)),e.toggleAttribute(`data-open`,r),i(),document.documentElement.style.overflow=r?`hidden`:``,!r&&a&&t.focus()};t.addEventListener(`click`,()=>r(n.hidden===!0)),n.querySelectorAll(`[data-menu-close]`).forEach(e=>{e.addEventListener(`click`,()=>r(!1))}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&!n.hidden&&r(!1,!0)}),window.matchMedia(`(min-width: 64rem)`).addEventListener(`change`,e=>{e.matches&&r(!1)})}</script><main id="content" class="flex-1"><header><div class="shell pb-14 pt-14 sm:pb-20 sm:pt-20"><nav aria-label="Breadcrumb" class="max-w-full rise"><ol class="flex min-w-0 items-center gap-1.5 text-sm text-muted"><li class="flex items-center gap-1.5 shrink-0"><a href="/" class="transition-colors hover:text-ink">Home</a></li><li class="flex items-center gap-1.5 min-w-0"><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-3.5 shrink-0 opacity-60" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span><span aria-current="page" class="truncate text-ink">Collection</span></li></ol></nav><div class="flex flex-wrap items-baseline gap-x-5"><h1 class="serif rise mt-5 max-w-4xl text-headline font-normal" style="--rise-order: 1">Collection</h1><p class="rise mt-2 text-sm text-muted" style="--rise-order: 2"><a href="https://www.discogs.com/user/JohnsonHsieh/collection" class="text-link">Data provided by Discogs</a></p></div><p class="rise mt-5 max-w-2xl text-lead text-body" style="--rise-order: 2">9 CDs, 1 vinyl record, and 1 skateboard deck on the shelf.</p></div></header><section class="shell" aria-label="Records" data-collection><h2 class="serif mb-8 text-section font-normal">Records</h2><div class="segmented mb-10" role="group" aria-label="Filter by format" data-needs-js><button type="button" aria-pressed="true" data-filter>All <span class="tabular-nums opacity-60">10</span></button><button type="button" aria-pressed="false" data-filter="cd">CD <span class="tabular-nums opacity-60">9</span></button><button type="button" aria-pressed="false" data-filter="vinyl">Vinyl <span class="tabular-nums opacity-60">1</span></button></div><ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4"><li data-album data-format="vinyl"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/9mMlrtkW_ymFcfLaC9SHSlpLjTxdqYq0mJE-OtHR0IA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTU1/NDY3LTE3OTgzNjAx/MTUtOTQ2OC5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>Vinyl</span><span>2026</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/39555467" class="hover:text-accent">Dr. Paper Vol.3 - Sunday Night Slow Jams</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://kao-inc.com/portfolio/gdn/" class="hover:text-accent">GorDoN</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/yEimeMYzq_30XMq5_LWbbVuNjVX7-7mTKnpbOiKgVOQ/rs:fit/g:sm/q:90/h:525/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NjMw/MDIyLTE3NzIyMDgx/MTgtMjA3Mi5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2026</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/36630022" class="hover:text-accent">Luv(sic) Hexalogy</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://www.instagram.com/nujabes.official/" class="hover:text-accent">Nujabes</a> Feat. <a href="https://e22.com/" class="hover:text-accent">Shing02</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/412FLG9V8GravmpuZnpyrA5UoCwK2nH0Nu4LRVBMo20/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTU3/Mjk3LTE3OTgzNzU0/ODgtNjYwNS5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2026</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/39557297" class="hover:text-accent">漂亮美好歐光榮</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://www.instagram.com/ohmytoodeegong_337/" class="hover:text-accent">YoungLee (李彥廷)</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/hNwhm1kbUTrniVV1-pT1Bf6ZtjMgiCuL6kDE2TB4uzI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2MzY0/NDE3LTE3Njk4Mjk5/NTQtODE0MS5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2025</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/36364417" class="hover:text-accent">普通活著</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://www.instagram.com/yangshihhsuan/" class="hover:text-accent">楊世暄</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/-JotTvcrvGmzPrX6aYB2jXT6QpN6pwZsRXSLCyH4VoE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNTc5/MDM0LTE3MzQzMzg0/OTAtNTIwNS5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2023</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/32579034" class="hover:text-accent">GDNA</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://kao-inc.com/portfolio/gdn/" class="hover:text-accent">國蛋</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/d78d45kfy84u9cpEAK2EQf8gJmm9hrIOjOqg8oLyk8U/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MzYz/NTIyLTE2ODY1Nzkw/NTktNjg5MS5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2022</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/27363522" class="hover:text-accent">Eastern Sounds</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://yuseflateef.com/" class="hover:text-accent">Yusef Lateef</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/XJRQCoYFQ52EAAwQAiaPyAXx9A2K4mrbvA9bKmqaDCE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNzE4/OTI3LTE3MzU3MDA3/MzAtNzU3My5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2018</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/32718927" class="hover:text-accent">Later That Night</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://kao-inc.com/portfolio/gdn/" class="hover:text-accent">國蛋</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/VyEoolQLaVZspA12WeFScAdsVufwIszKP1RLgS_UXuI/rs:fit/g:sm/q:90/h:480/w:540/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMjM5/MjkyLTE1Njc0NDAx/NTgtMzEwNC5qcGVn.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2017</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/11239292" class="hover:text-accent">Beneath The Surface (Live)</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://oddisee.co/" class="hover:text-accent">Oddisee</a> &amp; <a href="https://oddisee.co/" class="hover:text-accent">Good Compny</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/h_teN6QC6tVEa2K6ZnEjTrqSUHTmYqVkaA1FVL5Yaik/rs:fit/g:sm/q:90/h:530/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MzY5/OTYtMTU2Mzk0MjA0/NS0yMjM0LmpwZWc.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span><span>2005</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/2636996" class="hover:text-accent">Modal Soul</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://www.instagram.com/nujabes.official/" class="hover:text-accent">Nujabes</a></p></li><li data-album data-format="cd"><div class="grid aspect-square grid-rows-1 items-end justify-items-start"><img src="https://i.discogs.com/wK7dUVlMfYU-uLiGjZ8jwWdmCPkGMdO53pdbNBToGSs/rs:fit/g:sm/q:90/h:521/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDUz/MDUwLTE3OTc0NTQz/NTktNTg0OC5wbmc.jpeg" alt="" loading="lazy" decoding="async" class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"></div><div class="meta mt-4"><span>CD</span></div><h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.discogs.com/release/39453050" class="hover:text-accent">K21 Cypher：饒舌歌</a></h2><p class="mt-1 text-[0.9375rem] text-muted"><a href="https://kao-inc.com/portfolio/gdn/" class="hover:text-accent">國蛋</a>, <a href="https://rsdr.online/" class="hover:text-accent">蛋堡</a>, <a href="https://leowangboat.com/" class="hover:text-accent">Leo王</a>, <a href="https://kao-inc.com/portfolio/chunyan/" class="hover:text-accent">春艷</a>, <a href="https://www.instagram.com/clouddriver_/" class="hover:text-accent">李權哲</a>, <a href="https://kao-inc.com/portfolio/dj-mr-gin/" class="hover:text-accent">DJ Mr.Gin</a>, <a href="https://kao-inc.com/portfolio/puzzleman/" class="hover:text-accent">PUZZLEMAN</a>, <a href="https://www.instagram.com/djdidilong/" class="hover:text-accent">李英宏</a>, <a href="https://kao-inc.com/portfolio/fang/" class="hover:text-accent">方品融</a>, <a href="https://kao-inc.com/portfolio/zhaoyifan/" class="hover:text-accent">趙翊帆</a>, <a href="https://www.instagram.com/misskonyc/" class="hover:text-accent">葛仲珊</a>, <a href="https://kao-inc.com/portfolio/hsien-ching/" class="hover:text-accent">陳嫺靜</a></p></li></ul><p class="mt-16 text-sm text-muted">This application uses Discogs&rsquo; API but is not affiliated with, sponsored or endorsed by Discogs. &lsquo;Discogs&rsquo; is a trademark of Zink Media, LLC.</p><p class="sr-only" aria-live="polite" data-collection-status></p></section><section class="shell mt-20" aria-labelledby="deck-collection-title"><h2 id="deck-collection-title" class="serif mb-8 text-section font-normal">Skateboard Decks</h2><ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4"><li><figure><div class="media"><img src="/_astro/official.fW1xYAiJ_25Lem9.webp" srcset="/_astro/official.fW1xYAiJ_1zC8oK.webp 320w, /_astro/official.fW1xYAiJ_ZExS9U.webp 640w, /_astro/official.fW1xYAiJ_ZuBIJC.webp 960w" alt sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 45vw" loading="lazy" decoding="async" width="1440" height="1920" class="w-full"></div><figcaption class="mt-2 text-sm text-muted">Official photo</figcaption></figure><div class="meta mt-4"><span>2025</span><span>8.25&quot;</span></div><h3 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug"><a href="https://www.instagram.com/p/DO8Ryf9DKus/" class="hover:text-accent">專心</a></h3><p class="mt-1 text-[0.9375rem] text-muted">Foto: <a href="https://www.instagram.com/hadamigua/" class="hover:text-accent">哈大蜜瓜</a></p></li></ul></section></main><section id="subscribe" class="mt-28 sm:mt-36" aria-labelledby="subscribe-title"><div class="shell"><div class="[--drawing-height:32rem]" aria-hidden="true" data-astro-cid-37er5jp5><div class="drawing-lines" style="--drawing: url(&quot;/_astro/drawing.CIAfbvkv.webp&quot;)" data-astro-cid-37er5jp5></div></div></div><div class="shell pb-24 pt-10 text-center sm:pb-32"><h2 id="subscribe-title" class="serif text-[clamp(2.5rem,1.5rem+3.8vw,5rem)] leading-[1.02] font-light tracking-[-0.025em]">Follow along.</h2><p class="mx-auto mt-5 max-w-xl text-lead text-balance text-body">New writing and photographs, straight to your RSS reader.</p><a href="/rss.xml" class="btn btn-primary mt-10"><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-4" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" />
+</svg>
+</span>RSS feed</a></div></section><footer data-astro-cid-3a5wmu7c><div class="shell" data-astro-cid-3a5wmu7c><div class="footer-grid gap-12 border-t border-line pb-20 pt-16" data-astro-cid-3a5wmu7c><div class="max-w-sm" data-astro-cid-3a5wmu7c><a href="/" class="serif text-[2rem] leading-none tracking-[-0.02em]" data-astro-cid-3a5wmu7c>Johnson&#39;s Blog</a><p class="mt-5 text-[0.9375rem] leading-relaxed text-muted" data-astro-cid-3a5wmu7c>專場、攝影、雜誌</p><ul class="-ml-2.5 mt-6 flex items-center gap-1" data-astro-cid-3a5wmu7c><li data-astro-cid-3a5wmu7c><a href="https://github.com/vu45tp6" class="icon-btn" aria-label="Johnson's Blog on GitHub" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg></span></a></li><li data-astro-cid-3a5wmu7c><a href="https://www.facebook.com/xie.zhang.chen.416457" class="icon-btn" aria-label="Johnson's Blog on Facebook" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+</svg></span></a></li><li data-astro-cid-3a5wmu7c><a href="https://www.instagram.com/7en_13" class="icon-btn" aria-label="Johnson's Blog on Instagram" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg></span></a></li><li data-astro-cid-3a5wmu7c><a href="https://youtube.com/@vu45tp6" class="icon-btn" aria-label="Johnson's Blog on YouTube" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3 3h10a2.5 2.5 0 0 1 2.5 2.5v5A2.5 2.5 0 0 1 13 13H3a2.5 2.5 0 0 1-2.500-2.500v-5A2.500 2.500 0 0 1 3 3Zm3.500 2.750v4.500L10.500 8Z"/></svg>
+</span></a></li><li data-astro-cid-3a5wmu7c><a href="mailto:zc931114@gmail.com" class="icon-btn" aria-label="Email" data-astro-cid-3a5wmu7c><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-[1.05rem]" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>
+</span></a></li></ul></div><div class="footer-links" data-astro-cid-3a5wmu7c><nav aria-labelledby="footer-magazine" data-astro-cid-3a5wmu7c><h2 id="footer-magazine" class="text-sm text-muted" data-astro-cid-3a5wmu7c>The blog</h2><ul class="mt-4 space-y-2" data-astro-cid-3a5wmu7c><li data-astro-cid-3a5wmu7c><a href="/blog/" class="footer-link" data-astro-cid-3a5wmu7c>Archive</a></li><li data-astro-cid-3a5wmu7c><a href="/collection/" class="footer-link" data-astro-cid-3a5wmu7c>Collection</a></li><li data-astro-cid-3a5wmu7c><a href="/authors/" class="footer-link" data-astro-cid-3a5wmu7c>Contributors</a></li><li data-astro-cid-3a5wmu7c><a href="/tags/" class="footer-link" data-astro-cid-3a5wmu7c>Tags</a></li><li data-astro-cid-3a5wmu7c><a href="/about/" class="footer-link" data-astro-cid-3a5wmu7c>About</a></li><li data-astro-cid-3a5wmu7c><a href="/contact/" class="footer-link" data-astro-cid-3a5wmu7c>Contact</a></li><li data-astro-cid-3a5wmu7c><a href="/rss.xml" class="footer-link" data-astro-cid-3a5wmu7c>RSS feed</a></li></ul></nav><nav aria-labelledby="footer-sections" data-astro-cid-3a5wmu7c><h2 id="footer-sections" class="text-sm text-muted" data-astro-cid-3a5wmu7c>Sections</h2><ul class="mt-4 space-y-2" data-astro-cid-3a5wmu7c><li data-astro-cid-3a5wmu7c><a href="/categories/live-shows/" class="footer-link" data-astro-cid-3a5wmu7c>Live shows/專場</a></li><li data-astro-cid-3a5wmu7c><a href="/categories/photography/" class="footer-link" data-astro-cid-3a5wmu7c>Photography/攝影</a></li><li data-astro-cid-3a5wmu7c><a href="/categories/skateboarding/" class="footer-link" data-astro-cid-3a5wmu7c>Skateboarding/滑板</a></li></ul></nav></div></div><div class="flex flex-col gap-2 border-t border-line py-7 text-sm text-muted sm:flex-row sm:items-center sm:justify-between" data-astro-cid-3a5wmu7c><p data-astro-cid-3a5wmu7c>&copy; 2027 Johnson&#39;s Blog.</p><p data-astro-cid-3a5wmu7c>Built with <a href="https://github.com/xocothemes/quietpages" class="text-link" data-astro-cid-3a5wmu7c>Quiet Pages</a>.</p></div></div></footer><dialog class="search-dialog rounded-card border border-line bg-surface p-0 text-ink" aria-label="Search" data-search-dialog data-astro-cid-eg6iub3i><div class="search-head flex items-center gap-3 border-b border-line pl-5 pr-3" data-astro-cid-eg6iub3i><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full search-icon size-5 text-muted" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</span><label for="search-input" class="sr-only" data-astro-cid-eg6iub3i>Search the blog</label><input id="search-input" class="search-input" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search posts and photographs" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-listbox" autofocus data-search-input data-astro-cid-eg6iub3i><button type="button" class="search-close" aria-label="Close search" data-search-close data-astro-cid-eg6iub3i><kbd class="search-kbd hidden sm:inline-grid" data-astro-cid-eg6iub3i>Esc</kbd><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-5 sm:hidden" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span></button></div><div class="search-body" data-astro-cid-eg6iub3i><p id="search-label" class="search-label" data-search-label data-astro-cid-eg6iub3i>Recent</p><p class="search-message" data-search-message hidden data-astro-cid-eg6iub3i></p><ul id="search-listbox" role="listbox" aria-labelledby="search-label" data-search-list hidden data-astro-cid-eg6iub3i></ul></div><div class="hidden items-center gap-5 border-t border-line px-5 py-3 text-xs text-muted sm:flex" data-astro-cid-eg6iub3i><span class="flex items-center gap-1.5" data-astro-cid-eg6iub3i><kbd class="search-kbd" data-astro-cid-eg6iub3i>↑</kbd><kbd class="search-kbd" data-astro-cid-eg6iub3i>↓</kbd> to move</span><span class="flex items-center gap-1.5" data-astro-cid-eg6iub3i><kbd class="search-kbd" data-astro-cid-eg6iub3i>↵</kbd> to open</span><span class="flex items-center gap-1.5" data-astro-cid-eg6iub3i><kbd class="search-kbd" data-astro-cid-eg6iub3i>esc</kbd> to close</span></div><p class="sr-only" aria-live="polite" data-search-status data-astro-cid-eg6iub3i></p><template data-search-icons data-astro-cid-eg6iub3i><span class="search-enter" data-icon="enter" data-astro-cid-eg6iub3i><span class="icon shrink-0 place-items-center [&amp;>svg]:size-full size-4" aria-hidden="true">
+<svg
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+  <path d="m9 10-5 5 5 5" />
+</svg>
+</span></span></template></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.B6T3W5L_.js"></script></body></html><script type="module">var e=document.querySelector(`[data-collection]`);if(e){let t=[...e.querySelectorAll(`[data-filter]`)],n=[...e.querySelectorAll(`[data-album]`)],r=e.querySelector(`[data-collection-status]`);t.forEach(e=>{e.addEventListener(`click`,()=>{let i=e.dataset.filter??``;n.forEach(e=>{e.hidden=!!i&&e.dataset.format!==i}),t.forEach(t=>t.setAttribute(`aria-pressed`,String(t===e)));let a=n.filter(e=>!e.hidden).length;r&&(r.textContent=`${a} ${a===1?`album`:`albums`} shown`)})})}</script>
