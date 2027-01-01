@@ -1,0 +1,25 @@
+---
+import Drawing from "@/components/ui/Drawing.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { rssConfig } from "@/config/home";
+---
+
+<section id="subscribe" class="mt-28 sm:mt-36" aria-labelledby="subscribe-title">
+  <div class="shell">
+    <Drawing class="[--drawing-height:32rem]" />
+  </div>
+  <div class="shell pb-24 pt-10 text-center sm:pb-32">
+    <h2
+      id="subscribe-title"
+      class="serif text-[clamp(2.5rem,1.5rem+3.8vw,5rem)] leading-[1.02] font-light tracking-[-0.025em]"
+    >
+      {rssConfig.title}
+    </h2>
+    <p class="mx-auto mt-5 max-w-xl text-lead text-balance text-body">{rssConfig.lead}</p>
+
+    <a href="/rss.xml" class="btn btn-primary mt-10">
+      <Icon name="rss" class="size-4" />
+      {rssConfig.button}
+    </a>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+import Drawing from "@/components/ui/Drawing.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { homeConfig } from "@/config/home";
+import { postUrl, type Post } from "@/lib/posts";
+
+interface Props {
+  lead: Post;
+}
+
+const { lead } = Astro.props;
+const { hero } = homeConfig;
+const parts = hero.title.split(/(\*[^*]+\*)/).filter(Boolean);
+---
+
+<section class="relative isolate -mt-(--header-h) flex flex-col pt-(--header-h)">
+  <div class="shell flex flex-col items-center pt-14 text-center sm:pt-20 lg:pt-24 [@media(max-height:50rem)]:pt-8">
+    <h1 class="serif rise max-w-5xl text-display font-light">
+      {parts.map((part) =>
+        part.startsWith("*") ? <em class="italic">{part.slice(1, -1)}</em> : part,
+      )}
+    </h1>
+    <div
+      class="rise mt-10 flex flex-wrap items-center justify-center gap-3"
+      style="--rise-order: 2"
+    >
+      <a href={postUrl(lead)} class="btn btn-primary group">
+        {hero.primary.label}
+        <Icon
+          name="arrow-right"
+          class="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+        />
+      </a>
+      <a href={hero.secondary.href} class="btn btn-quiet">
+        {hero.secondary.label}
+      </a>
+    </div>
+  </div>
+
+  <div class="shell rise mt-8 pb-6" style="--rise-order: 3">
+    <Drawing class="[--drawing-height:clamp(34rem,100svh-25rem,46rem)]" />
+  </div>
+</section>

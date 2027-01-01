@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  deck: CollectionEntry<"decks">["data"];
+}
+
+const { deck } = Astro.props;
+const [cover, ...morePhotos] = deck.photos;
+---
+
+<li>
+  {cover && (
+    <figure>
+      <div class="media">
+        <Image
+          src={cover.src}
+          alt=""
+          widths={[320, 640, 960]}
+          sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 45vw"
+          quality={80}
+          class="w-full"
+        />
+      </div>
+      {cover.caption && <figcaption class="mt-2 text-sm text-muted">{cover.caption}</figcaption>}
+    </figure>
+  )}
+  <div class="meta mt-4">
+    {deck.year && <span>{deck.year}</span>}
+    {deck.width && <span>{deck.width}&quot;</span>}
+  </div>
+  <h3 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug">
+    {deck.url ? (
+      <a href={deck.url} class="hover:text-accent">
+        {deck.title}
+      </a>
+    ) : (
+      deck.title
+    )}
+  </h3>
+  {deck.brand && <p class="mt-1 text-[0.9375rem] text-muted">{deck.brand}</p>}
+  {deck.foto && (
+    <p class="mt-1 text-[0.9375rem] text-muted">
+      Foto:{" "}
+      <a href={deck.foto.url} class="hover:text-accent">
+        {deck.foto.name}
+      </a>
+    </p>
+  )}
+  {morePhotos.length > 0 && (
+    <div class="mt-5 grid gap-4">
+      {morePhotos.map((photo) => (
+        <figure>
+          <div class="media">
+            <Image
+              src={photo.src}
+              alt=""
+              widths={[320, 640, 960]}
+              sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 45vw"
+              quality={80}
+              class="w-full"
+            />
+          </div>
+          {photo.caption && (
+            <figcaption class="mt-2 text-sm text-muted">{photo.caption}</figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  )}
+</li>

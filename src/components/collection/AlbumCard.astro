@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { artistLinks } from "@/config/artists";
+
+interface Props {
+  album: CollectionEntry<"discogs">["data"];
+}
+
+const { album } = Astro.props;
+const artist = album.artists.map(({ shown, separator }) => shown + separator).join("");
+---
+
+<li data-album data-format={album.format}>
+  {album.cover ? (
+    <div class="grid aspect-square grid-rows-1 items-end justify-items-start">
+      <img
+        src={album.cover}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="media max-h-full max-w-full [clip-path:inset(1px_round_var(--radius-card))]"
+      />
+    </div>
+  ) : (
+    <div class="media aspect-square">
+      <div class="flex h-full flex-col justify-between p-4 sm:p-5" aria-hidden="true">
+        <span class="serif line-clamp-4 text-title">{album.title}</span>
+        <span class="truncate text-sm text-muted">{artist}</span>
+      </div>
+    </div>
+  )}
+  <div class="meta mt-4">
+    <span>{album.format === "cd" ? "CD" : "Vinyl"}</span>
+    {album.year && <span>{album.year}</span>}
+  </div>
+  <h2 class="serif mt-1.5 text-[1.1875rem] font-medium leading-snug">
+    <a href={album.url} class="hover:text-accent">
+      {album.title}
+    </a>
+  </h2>
+  <p class="mt-1 text-[0.9375rem] text-muted">
+    {album.artists.map(({ name, shown, separator }) => (
+      <Fragment>
+        {artistLinks[name] ? (
+          <a href={artistLinks[name]} class="hover:text-accent" set:text={shown} />
+        ) : (
+          shown
+        )}
+        {separator}
+      </Fragment>
+    ))}
+  </p>
+</li>

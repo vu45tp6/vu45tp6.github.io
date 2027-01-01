@@ -1,0 +1,114 @@
+---
+import { getCollection } from "astro:content";
+import AlbumCard from "@/components/collection/AlbumCard.astro";
+import DeckCard from "@/components/collection/DeckCard.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import { siteConfig } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { plural } from "@/lib/posts";
+import { withBreadcrumbs } from "@/lib/schema";
+
+const albums = (await getCollection("discogs")).map((entry) => entry.data);
+const decks = (await getCollection("decks")).map((entry) => entry.data);
+const artistOf = (album: (typeof albums)[number]) =>
+  album.artists.map(({ shown }) => shown).join(" ");
+// 依發行年份排序，新的在前，沒有年份的放最後
+const sorted = [...albums].sort(
+  (a, b) =>
+    (b.year ?? 0) - (a.year ?? 0) ||
+    artistOf(a).localeCompare(artistOf(b), "zh-TW") ||
+    a.title.localeCompare(b.title, "zh-TW"),
+);
+const cds = albums.filter((album) => album.format === "cd").length;
+const records = albums.length - cds;
+const shelf = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
+  [
+    cds > 0 && plural(cds, "CD"),
+    records > 0 && plural(records, "vinyl record"),
+    decks.length > 0 && plural(decks.length, "skateboard deck"),
+  ].filter((item): item is string => typeof item === "string"),
+);
+const filters = [
+  { value: "", label: "All", count: albums.length },
+  { value: "cd", label: "CD", count: cds },
+  { value: "vinyl", label: "Vinyl", count: records },
+];
+const crumbs = [{ label: "Home", href: "/" }, { label: "Collection" }];
+---
+
+<BaseLayout
+  title="Collection"
+  description="CDs, vinyl records and skateboard decks I own."
+  structuredData={withBreadcrumbs({ "@type": "CollectionPage", name: "Collection" }, crumbs)}
+>
+  <PageHeader title="Collection" lead={shelf && `${shelf} on the shelf.`} crumbs={crumbs}>
+    {albums.length > 0 && (
+      <p slot="aside" class="rise mt-2 text-sm text-muted" style="--rise-order: 2">
+        <a
+          href={`https://www.discogs.com/user/${siteConfig.discogsUser}/collection`}
+          class="text-link"
+        >
+          Data provided by Discogs
+        </a>
+      </p>
+    )}
+  </PageHeader>
+
+  <section class="shell" aria-label="Records" data-collection>
+    {albums.length > 0 && <h2 class="serif mb-8 text-section font-normal">Records</h2>}
+    {cds > 0 && records > 0 && (
+      <div class="segmented mb-10" role="group" aria-label="Filter by format" data-needs-js>
+        {filters.map(({ value, label, count }) => (
+          <button type="button" aria-pressed={value === "" ? "true" : "false"} data-filter={value}>
+            {label} <span class="tabular-nums opacity-60">{count}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4">
+      {sorted.map((album) => (
+        <AlbumCard album={album} />
+      ))}
+    </ul>
+    {albums.length > 0 && (
+      <p class="mt-16 text-sm text-muted">
+        This application uses Discogs&rsquo; API but is not affiliated with, sponsored or endorsed
+        by Discogs. &lsquo;Discogs&rsquo; is a trademark of Zink Media, LLC.
+      </p>
+    )}
+    <p class="sr-only" aria-live="polite" data-collection-status></p>
+  </section>
+  {decks.length > 0 && (
+    <section class="shell mt-20" aria-labelledby="deck-collection-title">
+      <h2 id="deck-collection-title" class="serif mb-8 text-section font-normal">
+        Skateboard Decks
+      </h2>
+      <ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4">
+        {decks.map((deck) => (
+          <DeckCard deck={deck} />
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-collection]");
+  if (section) {
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const cards = [...section.querySelectorAll<HTMLElement>("[data-album]")];
+    const status = section.querySelector<HTMLElement>("[data-collection-status]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter ?? "";
+        cards.forEach((card) => {
+          card.hidden = Boolean(filter) && card.dataset.format !== filter;
+        });
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        const shown = cards.filter((card) => !card.hidden).length;
+        if (status) status.textContent = `${shown} ${shown === 1 ? "album" : "albums"} shown`;
+      });
+    });
+  }
+</script>
